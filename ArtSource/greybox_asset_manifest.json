@@ -1,0 +1,82 @@
+{
+  "schema": "dharani.greybox_manifest.v1",
+  "units": "1u=1m, Y-up, triangulated manifold .obj",
+  "assets": [
+    {
+      "name": "baoli_stepwell_lod0",
+      "file": "GodotProject/assets/greybox/baoli_stepwell_lod0.obj",
+      "category": "building_modular",
+      "triangles": 324,
+      "bones": 0,
+      "vat_baked": false,
+      "max_texture_size": 512,
+      "texture_count": 2,
+      "material_count": 1,
+      "tier_target": [
+        "phone_low",
+        "phone_mid",
+        "phone_high",
+        "desktop_low",
+        "desktop_mid",
+        "desktop_high"
+      ]
+    },
+    {
+      "name": "durga_bastion_lod0",
+      "file": "GodotProject/assets/greybox/durga_bastion_lod0.obj",
+      "category": "building_modular",
+      "triangles": 216,
+      "bones": 0,
+      "vat_baked": false,
+      "max_texture_size": 512,
+      "texture_count": 2,
+      "material_count": 1,
+      "tier_target": [
+        "phone_low",
+        "phone_mid",
+        "phone_high",
+        "desktop_low",
+        "desktop_mid",
+        "desktop_high"
+      ]
+    },
+    {
+      "name": "kunta_pikeman_lod0",
+      "file": "GodotProject/assets/greybox/kunta_pikeman_lod0.obj",
+      "category": "infantry",
+      "triangles": 180,
+      "bones": 14,
+      "vat_baked": true,
+      "max_texture_size": 256,
+      "texture_count": 2,
+      "material_count": 1,
+      "tier_target": [
+        "phone_low",
+        "phone_mid",
+        "phone_high",
+        "desktop_low",
+        "desktop_mid",
+        "desktop_high"
+      ]
+    },
+    {
+      "name": "war_elephant_lod0",
+      "file": "GodotProject/assets/greybox/war_elephant_lod0.obj",
+      "category": "cavalry_elephant",
+      "triangles": 312,
+      "bones": 24,
+      "vat_baked": false,
+      "max_texture_size": 512,
+      "texture_count": 2,
+      "material_count": 1,
+      "tier_target": [
+        "phone_low",
+        "phone_mid",
+        "phone_high",
+        "desktop_low",
+        "desktop_mid",
+        "desktop_high"
+      ]
+    }
+  ]
+}

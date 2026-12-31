@@ -1,0 +1,294 @@
+{
+  "schema": "dharani.rig_templates.v1",
+  "project": "DHARANI: Monsoon & Steel",
+  "engine_target": "Godot 4.8 (Jolt Physics)",
+  "coordinate_system": {
+    "up_axis": "Y",
+    "forward_axis": "-Z",
+    "unit_scale_meters": 1.0,
+    "max_influences_per_vertex": 4
+  },
+  "canonical_epochs": [
+    "Vasti",
+    "Shreni",
+    "Durga",
+    "Digvijaya"
+  ],
+  "canonical_factions": [
+    {
+      "id": "magadha_league",
+      "name": "Magadha League",
+      "slot_a": 0.0,
+      "shader_uniform": "faction_0_magadha",
+      "hex": "#E69F00"
+    },
+    {
+      "id": "sahyadri_confederacy",
+      "name": "Sahyadri Hill Confederacy",
+      "slot_a": 0.2,
+      "shader_uniform": "faction_1_sahyadri",
+      "hex": "#D55E00"
+    },
+    {
+      "id": "kaveri_maritime",
+      "name": "Kaveri Maritime Union",
+      "slot_a": 0.4,
+      "shader_uniform": "faction_2_kaveri",
+      "hex": "#0072B2"
+    },
+    {
+      "id": "mewar_sun_clans",
+      "name": "Mewar Sun Clans",
+      "slot_a": 0.6,
+      "shader_uniform": "faction_3_mewar",
+      "hex": "#CC79A7"
+    },
+    {
+      "id": "vijayanagara_guilds",
+      "name": "Vijayanagara Guilds",
+      "slot_a": 0.8,
+      "shader_uniform": "faction_4_vijayanagara",
+      "hex": "#56B4E9"
+    },
+    {
+      "id": "kamarupa_river_wardens",
+      "name": "Kamarupa River Wardens",
+      "slot_a": 1.0,
+      "shader_uniform": "faction_5_kamarupa",
+      "hex": "#009E73"
+    }
+  ],
+  "required_sockets_global": [
+    "weapon_R",
+    "shield_L",
+    "saddle_point",
+    "banner_tip",
+    "baan_rack",
+    "howdah_anchor"
+  ],
+  "archetypes": {
+    "hero_senapati": {
+      "category": "hero",
+      "runtime_mode": "skeleton3d",
+      "vat_baked": false,
+      "bone_caps": {
+        "android": 65,
+        "pc": 80
+      },
+      "bone_counts": {
+        "android_core": 60,
+        "pc_additive": 12,
+        "pc_total": 72
+      },
+      "bone_groups_core": {
+        "root_spine": ["root", "hips", "spine_01", "spine_02", "chest", "neck", "head"],
+        "arm_L": ["clavicle_L", "upper_arm_L", "lower_arm_L", "hand_L", "thumb_01_L", "thumb_02_L", "index_01_L", "index_02_L", "grip_mid_L", "grip_mid_02_L", "weapon_mount_L"],
+        "arm_R": ["clavicle_R", "upper_arm_R", "lower_arm_R", "hand_R", "thumb_01_R", "thumb_02_R", "index_01_R", "index_02_R", "grip_mid_R", "grip_mid_02_R", "weapon_mount_R"],
+        "leg_L": ["thigh_L", "calf_L", "foot_L", "toe_L", "heel_pivot_L"],
+        "leg_R": ["thigh_R", "calf_R", "foot_R", "toe_R", "heel_pivot_R"],
+        "gear_sockets": ["turban_crest", "scabbard_L", "shield_strap_L", "belt_front", "belt_back", "banner_pole_root", "baan_rack_root"],
+        "spring_cloth": ["cloak_01", "cloak_02", "cloak_03", "dhoti_front_01", "dhoti_front_02", "dhoti_back_01", "dhoti_back_02", "turban_tail_01"],
+        "ik_twist": ["twist_upper_arm_L", "twist_upper_arm_R", "twist_lower_arm_L", "twist_lower_arm_R", "ik_foot_L", "ik_foot_R"]
+      },
+      "bone_groups_pc_additive": {
+        "extra_fingers": ["ring_01_L", "ring_02_L", "ring_01_R", "ring_02_R"],
+        "extra_cloth": ["cloak_04", "cloak_side_L", "cloak_side_R", "turban_tail_02"],
+        "extra_face_twist": ["jaw", "brow_mid", "twist_thigh_L", "twist_thigh_R"]
+      },
+      "sockets": [
+        { "name": "weapon_R", "parent_bone": "weapon_mount_R", "offset_m": [0.0, 0.02, -0.04] },
+        { "name": "shield_L", "parent_bone": "weapon_mount_L", "offset_m": [-0.04, 0.0, 0.03] },
+        { "name": "banner_tip", "parent_bone": "banner_pole_root", "offset_m": [0.0, 1.45, 0.0] },
+        { "name": "baan_rack", "parent_bone": "baan_rack_root", "offset_m": [0.0, 0.12, -0.18] }
+      ],
+      "ik_modifiers": [
+        { "type": "TwoBoneIK3D", "name": "foot_ground_lock_L", "target": "ik_foot_L", "tier": "all" },
+        { "type": "TwoBoneIK3D", "name": "foot_ground_lock_R", "target": "ik_foot_R", "tier": "all" },
+        { "type": "LookAtModifier3D", "name": "talwar_aim_spine", "bone": "chest", "weight": 0.35, "tier": "all" },
+        { "type": "AimModifier3D", "name": "talwar_aim_arm_R", "bone": "upper_arm_R", "weight": 0.65, "tier": "all" },
+        { "type": "SpringBoneSimulator3D", "name": "cloth_sim", "chains": ["cloak_01", "dhoti_front_01", "dhoti_back_01", "turban_tail_01"], "min_tier": "phone_mid" }
+      ],
+      "clips": {
+        "talwar_slash_1": {
+          "fps_30": { "total": 24, "windup": [0, 8], "jolt_active": [9, 13], "trail3d": [7, 16], "recovery": [14, 23] },
+          "fps_60": { "total": 48, "windup": [0, 16], "jolt_active": [18, 26], "trail3d": [14, 32], "recovery": [27, 47] },
+          "hitbox_tolerance_frames": 1
+        },
+        "talwar_slash_2": {
+          "fps_30": { "total": 22, "windup": [0, 6], "jolt_active": [7, 11], "trail3d": [5, 14], "recovery": [12, 21] },
+          "fps_60": { "total": 44, "windup": [0, 12], "jolt_active": [14, 22], "trail3d": [10, 28], "recovery": [23, 43] },
+          "hitbox_tolerance_frames": 1
+        },
+        "talwar_heavy_3": {
+          "fps_30": { "total": 34, "windup": [0, 14], "jolt_active": [15, 20], "trail3d": [12, 24], "recovery": [21, 33] },
+          "fps_60": { "total": 68, "windup": [0, 28], "jolt_active": [30, 40], "trail3d": [24, 48], "recovery": [41, 67] },
+          "hitbox_tolerance_frames": 1
+        },
+        "parry_deflect": {
+          "fps_30": { "total": 18, "windup": [0, 2], "jolt_active": [3, 9], "trail3d": [3, 10], "recovery": [10, 17] },
+          "fps_60": { "total": 36, "windup": [0, 4], "jolt_active": [6, 18], "trail3d": [6, 20], "recovery": [19, 35] },
+          "hitbox_tolerance_frames": 1
+        },
+        "baan_salvo": {
+          "fps_30": { "total": 30, "windup": [0, 11], "jolt_active": [12, 13], "trail3d": [12, 26], "recovery": [14, 29] },
+          "fps_60": { "total": 60, "windup": [0, 22], "jolt_active": [24, 26], "trail3d": [24, 52], "recovery": [27, 59] },
+          "hitbox_tolerance_frames": 1
+        }
+      }
+    },
+    "rts_soldier_vat": {
+      "category": "infantry",
+      "runtime_mode": "openvat_multimesh",
+      "vat_baked": true,
+      "bone_caps": {
+        "android": 32,
+        "pc": 32
+      },
+      "bone_counts": {
+        "source_rig": 28,
+        "runtime_skinned": 0
+      },
+      "bone_groups_core": {
+        "root_spine": ["root", "hips", "spine_01", "chest", "neck", "head"],
+        "arm_L": ["clavicle_L", "upper_arm_L", "lower_arm_L", "hand_L", "shield_mount_L"],
+        "arm_R": ["clavicle_R", "upper_arm_R", "lower_arm_R", "hand_R", "weapon_mount_R"],
+        "leg_L": ["thigh_L", "calf_L", "foot_L", "toe_L"],
+        "leg_R": ["thigh_R", "calf_R", "foot_R", "toe_R"],
+        "gear_secondary": ["loincloth_01", "helmet_plume", "baan_rack_root", "banner_tip_dummy"]
+      },
+      "sockets": [
+        { "name": "weapon_R", "parent_bone": "weapon_mount_R", "offset_m": [0.0, 0.02, -0.04] },
+        { "name": "shield_L", "parent_bone": "shield_mount_L", "offset_m": [-0.04, 0.0, 0.03] },
+        { "name": "baan_rack", "parent_bone": "baan_rack_root", "offset_m": [0.0, 0.12, -0.18] },
+        { "name": "banner_tip", "parent_bone": "banner_tip_dummy", "offset_m": [0.0, 1.25, 0.0] }
+      ],
+      "clips": {
+        "kunta_thrust": {
+          "fps_30": { "total": 24, "windup": [0, 9], "jolt_active": [10, 13], "trail3d": [9, 15], "recovery": [14, 23] },
+          "fps_60": { "total": 48, "windup": [0, 18], "jolt_active": [20, 26], "trail3d": [18, 30], "recovery": [27, 47] },
+          "hitbox_tolerance_frames": 1
+        },
+        "dhanur_volley": {
+          "fps_30": { "total": 32, "windup": [0, 18], "jolt_active": [19, 20], "trail3d": [19, 28], "recovery": [21, 31] },
+          "fps_60": { "total": 64, "windup": [0, 36], "jolt_active": [38, 40], "trail3d": [38, 56], "recovery": [41, 63] },
+          "hitbox_tolerance_frames": 1
+        },
+        "baan_launch": {
+          "fps_30": { "total": 32, "windup": [0, 14], "jolt_active": [15, 16], "trail3d": [15, 29], "recovery": [17, 31] },
+          "fps_60": { "total": 64, "windup": [0, 28], "jolt_active": [30, 32], "trail3d": [30, 58], "recovery": [33, 63] },
+          "hitbox_tolerance_frames": 1
+        }
+      }
+    },
+    "war_elephant": {
+      "category": "cavalry_elephant",
+      "runtime_mode": "skeleton3d",
+      "vat_baked": false,
+      "bone_caps": {
+        "android": 44,
+        "pc": 60
+      },
+      "bone_counts": {
+        "android_core": 42,
+        "pc_additive": 16,
+        "pc_total": 58
+      },
+      "bone_groups_core": {
+        "root_spine": ["root", "pelvis", "spine_01", "spine_02", "chest", "neck"],
+        "head_trunk": ["head", "jaw", "trunk_01", "trunk_02", "trunk_03", "trunk_04", "trunk_tip", "ear_L", "ear_R"],
+        "front_legs": ["front_scapula_L", "front_upper_L", "front_lower_L", "front_foot_L", "front_scapula_R", "front_upper_R", "front_lower_R", "front_foot_R"],
+        "hind_legs": ["hind_hip_L", "hind_upper_L", "hind_lower_L", "hind_foot_L", "hind_hip_R", "hind_upper_R", "hind_lower_R", "hind_foot_R"],
+        "tail": ["tail_01", "tail_02", "tail_03"],
+        "war_rig": ["tusk_L", "tusk_R", "howdah_base", "howdah_banner", "mahout_saddle", "armor_brow", "armor_flank_L", "armor_flank_R"]
+      },
+      "bone_groups_pc_additive": {
+        "trunk_ears": ["trunk_05", "trunk_06", "ear_L_02", "ear_L_03", "ear_R_02", "ear_R_03"],
+        "caparison_cloth": ["caparison_front_L", "caparison_front_R", "caparison_rear_L", "caparison_rear_R", "howdah_flag_01", "howdah_flag_02"],
+        "ik_targets": ["ik_front_L", "ik_front_R", "ik_hind_L", "ik_hind_R"]
+      },
+      "sockets": [
+        { "name": "howdah_anchor", "parent_bone": "howdah_base", "offset_m": [0.0, 0.25, 0.0] },
+        { "name": "saddle_point", "parent_bone": "mahout_saddle", "offset_m": [0.0, 0.08, 0.0] },
+        { "name": "banner_tip", "parent_bone": "howdah_banner", "offset_m": [0.0, 1.45, 0.0] },
+        { "name": "baan_rack", "parent_bone": "howdah_base", "offset_m": [0.0, 0.12, -0.18] }
+      ],
+      "ik_modifiers": [
+        { "type": "TwoBoneIK3D", "name": "elephant_ik_front_L", "target": "ik_front_L", "min_tier": "pc_mid" },
+        { "type": "TwoBoneIK3D", "name": "elephant_ik_front_R", "target": "ik_front_R", "min_tier": "pc_mid" },
+        { "type": "TwoBoneIK3D", "name": "elephant_ik_hind_L", "target": "ik_hind_L", "min_tier": "pc_mid" },
+        { "type": "TwoBoneIK3D", "name": "elephant_ik_hind_R", "target": "ik_hind_R", "min_tier": "pc_mid" },
+        { "type": "SpringBoneSimulator3D", "name": "elephant_cloth_ears", "chains": ["ear_L", "ear_R", "caparison_front_L", "caparison_front_R"], "min_tier": "phone_mid" }
+      ],
+      "clips": {
+        "trunk_sweep": {
+          "fps_30": { "total": 40, "windup": [0, 15], "jolt_active": [16, 23], "trail3d": [14, 26], "recovery": [24, 39] },
+          "fps_60": { "total": 80, "windup": [0, 30], "jolt_active": [32, 46], "trail3d": [28, 52], "recovery": [47, 79] },
+          "hitbox_tolerance_frames": 1
+        },
+        "rampart_crush": {
+          "fps_30": { "total": 48, "windup": [0, 20], "jolt_active": [21, 28], "trail3d": [19, 31], "recovery": [29, 47] },
+          "fps_60": { "total": 96, "windup": [0, 40], "jolt_active": [42, 56], "trail3d": [38, 62], "recovery": [57, 95] },
+          "hitbox_tolerance_frames": 1
+        }
+      }
+    },
+    "horse_quadruped": {
+      "category": "cavalry_elephant",
+      "runtime_mode": "skeleton3d",
+      "vat_baked": false,
+      "bone_caps": {
+        "android": 38,
+        "pc": 38
+      },
+      "bone_counts": {
+        "android_core": 34,
+        "pc_additive": 0,
+        "pc_total": 34
+      },
+      "bone_groups_core": {
+        "root_spine": ["root", "pelvis", "spine_01", "spine_02", "chest", "neck_01", "neck_02"],
+        "head": ["head", "jaw", "ear_pair"],
+        "front_legs": ["front_scapula_L", "front_upper_L", "front_lower_L", "front_hoof_L", "front_scapula_R", "front_upper_R", "front_lower_R", "front_hoof_R"],
+        "hind_legs": ["hind_hip_L", "hind_upper_L", "hind_lower_L", "hind_hoof_L", "hind_hip_R", "hind_upper_R", "hind_lower_R", "hind_hoof_R"],
+        "tail_mane": ["tail_01", "tail_02", "mane_01", "mane_02"],
+        "saddle_barding": ["saddle_anchor", "stirrup_L", "stirrup_R", "chamfron_crest"]
+      },
+      "sockets": [
+        { "name": "saddle_point", "parent_bone": "saddle_anchor", "offset_m": [0.0, 0.08, 0.0] }
+      ],
+      "ik_modifiers": [
+        { "type": "SpringBoneSimulator3D", "name": "horse_mane_tail", "chains": ["tail_01", "mane_01"], "min_tier": "phone_mid" }
+      ],
+      "clips": {
+        "lancer_charge": {
+          "fps_30": { "total": 26, "windup": [0, 7], "jolt_active": [8, 16], "trail3d": [6, 19], "recovery": [17, 25] },
+          "fps_60": { "total": 52, "windup": [0, 14], "jolt_active": [16, 32], "trail3d": [12, 38], "recovery": [33, 51] },
+          "hitbox_tolerance_frames": 1
+        }
+      }
+    }
+  },
+  "openvat_atlas": {
+    "schema": "dharani.openvat.v1",
+    "shader_target": "GodotProject/shaders/vat_crowd.gdshader",
+    "vat_clip_count": 4,
+    "vat_frames_per_clip": 32,
+    "vat_fps": 24.0,
+    "total_rows": 128,
+    "vat_is_normalized_rgba8": true,
+    "filter_mode": "filter_nearest",
+    "repeat_mode": "repeat_disable",
+    "instance_custom_layout": {
+      "r": "clip_row_normalized",
+      "g": "phase_normalized",
+      "b": "hit_flash_intensity",
+      "a": "faction_hue_slot"
+    },
+    "clips": [
+      { "name": "idle", "row_index": 0, "normalized_r": 0.0, "pixel_rows": [0, 31], "loop": true },
+      { "name": "march", "row_index": 1, "normalized_r": 0.25, "pixel_rows": [32, 63], "loop": true },
+      { "name": "attack", "row_index": 2, "normalized_r": 0.5, "pixel_rows": [64, 95], "loop": true, "jolt_sync_row": 76 },
+      { "name": "death", "row_index": 3, "normalized_r": 0.75, "pixel_rows": [96, 127], "loop": false }
+    ]
+  }
+}

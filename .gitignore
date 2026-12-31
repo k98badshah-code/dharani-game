@@ -1,0 +1,25 @@
+# Build outputs & C++ intermediate artifacts
+build_cpp/
+build_gdext/
+build_exports/
+*.o
+*.a
+*.so
+*.dll
+*.dylib
+
+# Godot 4.8 editor cache & generated files
+GodotProject/.godot/
+GodotProject/android/build/
+*.import.cache
+
+# Local signing credentials (NEVER commit real keystores!)
+*.keystore
+*.jks
+export_credentials.cfg
+
+# Python & OS clutter
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

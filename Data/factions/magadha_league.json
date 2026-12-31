@@ -1,0 +1,64 @@
+{
+  "id": "magadha_league",
+  "display_name": "Magadha League",
+  "subtitle": "Riverine Citadels & Armored Gaja Phalanxes",
+  "region": "Lower Gangetic Alluvial Basin",
+  "doctrines": [
+    "Massed Kunta phalanxes anchor flooded lowlands and river crossings.",
+    "Heavy armored Gaja war elephants break fortified lines on dry ground.",
+    "Grand Shreni granaries and river cisterns sustain prolonged sieges."
+  ],
+  "starting_resources": {
+    "anna": 320,
+    "kashta": 260,
+    "loha": 120,
+    "mudra": 140,
+    "jala": 220
+  },
+  "epoch_progression": {
+    "vasti": "Riverbank hamlet focused on Anna paddy terraces and timber palisades.",
+    "shreni": "Walled trade guild town unlocking Kunta drilling yards and Shreni carts.",
+    "durga": "Brick-and-teak citadel fielding armored Gaja elephants and Yantra siege.",
+    "digvijaya": "Imperial hegemony coordinating monsoon logistics and grand Senapati hosts."
+  },
+  "economy_modifiers": {
+    "anna_gather_mult": 1.08,
+    "kashta_gather_mult": 1.05,
+    "loha_gather_mult": 0.96,
+    "mudra_gather_mult": 0.98,
+    "jala_capture_mult": 1.08,
+    "build_speed_mult": 1.04
+  },
+  "military_modifiers": {
+    "infantry_hp_mult": 1.04,
+    "cavalry_speed_mult": 0.96,
+    "elephant_armor_mult": 1.08,
+    "ranged_range_mult": 1.0,
+    "siege_damage_mult": 1.06,
+    "rocket_splash_mult": 0.96,
+    "hero_aura_radius_mult": 1.05
+  },
+  "monsoon_traits": {
+    "varsha_mud_penalty_mult": 1.05,
+    "grishma_jala_drain_mult": 0.98,
+    "baan_damp_resistance": 0.94,
+    "stepwell_jala_refill_bonus": 1.12
+  },
+  "unique_mechanics": [
+    {
+      "id": "river_cistern_network",
+      "name": "River Cistern Network",
+      "description": "Linked Baoli stepwells refill Jala reserves faster during Varsha rains and buffer drought decay."
+    },
+    {
+      "id": "gaja_howdah_plate",
+      "name": "Loha Howdah Plating",
+      "description": "Armored Gaja war elephants gain reinforced armor ratings against arrows and light melee strikes."
+    }
+  ],
+  "palette": {
+    "primary_hex": "#8B261D",
+    "secondary_hex": "#D4A039",
+    "accent_hex": "#1F4E5F"
+  }
+}

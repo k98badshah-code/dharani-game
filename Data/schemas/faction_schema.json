@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dharani-game.local/schemas/faction_schema.json",
+  "title": "DHARANI Faction Schema",
+  "description": "Strict schema for playable factions in DHARANI: Monsoon & Steel.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "display_name",
+    "subtitle",
+    "region",
+    "doctrines",
+    "starting_resources",
+    "epoch_progression",
+    "economy_modifiers",
+    "military_modifiers",
+    "monsoon_traits",
+    "unique_mechanics",
+    "palette"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "enum": [
+        "magadha_league",
+        "sahyadri_confederacy",
+        "kaveri_maritime",
+        "mewar_sun_clans",
+        "vijayanagara_guild",
+        "kamarupa_wardens"
+      ]
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64
+    },
+    "subtitle": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 96
+    },
+    "region": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 96
+    },
+    "doctrines": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "string"
+      }
+    },
+    "starting_resources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anna",
+        "kashta",
+        "loha",
+        "mudra",
+        "jala"
+      ],
+      "properties": {
+        "anna": {
+          "type": "number",
+          "minimum": 0
+        },
+        "kashta": {
+          "type": "number",
+          "minimum": 0
+        },
+        "loha": {
+          "type": "number",
+          "minimum": 0
+        },
+        "mudra": {
+          "type": "number",
+          "minimum": 0
+        },
+        "jala": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "epoch_progression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vasti",
+        "shreni",
+        "durga",
+        "digvijaya"
+      ],
+      "properties": {
+        "vasti": {
+          "type": "string"
+        },
+        "shreni": {
+          "type": "string"
+        },
+        "durga": {
+          "type": "string"
+        },
+        "digvijaya": {
+          "type": "string"
+        }
+      }
+    },
+    "economy_modifiers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anna_gather_mult",
+        "kashta_gather_mult",
+        "loha_gather_mult",
+        "mudra_gather_mult",
+        "jala_capture_mult",
+        "build_speed_mult"
+      ],
+      "properties": {
+        "anna_gather_mult": {
+          "type": "number",
+          "minimum": 0.7,
+          "maximum": 1.4
+        },
+        "kashta_gather_mult": {
+          "type": "number",
+          "minimum": 0.7,
+          "maximum": 1.4
+        },
+        "loha_gather_mult": {
+          "type": "number",
+          "minimum": 0.7,
+          "maximum": 1.4
+        },
+        "mudra_gather_mult": {
+          "type": "number",
+          "minimum": 0.7,
+          "maximum": 1.4
+        },
+        "jala_capture_mult": {
+          "type": "number",
+          "minimum": 0.7,
+          "maximum": 1.4
+        },
+        "build_speed_mult": {
+          "type": "number",
+          "minimum": 0.7,
+          "maximum": 1.4
+        }
+      }
+    },
+    "military_modifiers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "infantry_hp_mult",
+        "cavalry_speed_mult",
+        "elephant_armor_mult",
+        "ranged_range_mult",
+        "siege_damage_mult",
+        "rocket_splash_mult",
+        "hero_aura_radius_mult"
+      ],
+      "properties": {
+        "infantry_hp_mult": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1.3
+        },
+        "cavalry_speed_mult": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1.3
+        },
+        "elephant_armor_mult": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1.3
+        },
+        "ranged_range_mult": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1.3
+        },
+        "siege_damage_mult": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1.3
+        },
+        "rocket_splash_mult": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1.3
+        },
+        "hero_aura_radius_mult": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1.3
+        }
+      }
+    },
+    "monsoon_traits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "varsha_mud_penalty_mult",
+        "grishma_jala_drain_mult",
+        "baan_damp_resistance",
+        "stepwell_jala_refill_bonus"
+      ],
+      "properties": {
+        "varsha_mud_penalty_mult": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 1.3
+        },
+        "grishma_jala_drain_mult": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 1.3
+        },
+        "baan_damp_resistance": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 1.5
+        },
+        "stepwell_jala_refill_bonus": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1.5
+        }
+      }
+    },
+    "unique_mechanics": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "description"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary_hex",
+        "secondary_hex",
+        "accent_hex"
+      ],
+      "properties": {
+        "primary_hex": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "secondary_hex": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "accent_hex": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        }
+      }
+    }
+  }
+}

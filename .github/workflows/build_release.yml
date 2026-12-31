@@ -1,0 +1,80 @@
+name: DHARANI Build & Export (APK / AAB / EXE)
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: "4.8-stable"
+  EXPORT_DIR: build_exports
+
+jobs:
+  validate-and-test:
+    name: Validators & C++20 Sim Core
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Schema, Balance & Asset Budget Validators
+        run: |
+          python3 Tools/schema_validator.py
+          python3 Tools/balance_simulator.py
+          python3 Tools/asset_budget_checker.py --input ArtSource/greybox_asset_manifest.json --strict
+      - name: Build & Run Pure C++20 Simulation Tests
+        run: |
+          cmake -S GodotProject/gdext -B build_cpp -DCMAKE_BUILD_TYPE=Release
+          cmake --build build_cpp --parallel
+          ctest --test-dir build_cpp --output-on-failure
+
+  export-binaries:
+    name: Export APK, AAB, EXE & Linux
+    needs: validate-and-test
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install Godot 4.8-stable & Export Templates
+        run: |
+          wget -q "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip" -O godot.zip
+          unzip -q godot.zip && mv "Godot_v${GODOT_VERSION}_linux.x86_64" /usr/local/bin/godot4 && chmod +x /usr/local/bin/godot4
+          mkdir -p "$HOME/.local/share/godot/export_templates/${GODOT_VERSION/-/.}"
+          wget -q "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz" -O templates.tpz
+          unzip -q templates.tpz -d /tmp/templates
+          mv /tmp/templates/templates/* "$HOME/.local/share/godot/export_templates/${GODOT_VERSION/-/.}/"
+      - name: Export Windows (.exe), Linux (.x86_64), Android (.apk & .aab)
+        run: |
+          mkdir -p "${EXPORT_DIR}"
+          godot4 --headless --path GodotProject --export-release "Windows Desktop" "../${EXPORT_DIR}/dharani.exe"
+          godot4 --headless --path GodotProject --export-release "Linux Desktop" "../${EXPORT_DIR}/dharani.x86_64"
+          godot4 --headless --path GodotProject --export-release "Android APK" "../${EXPORT_DIR}/dharani.apk"
+          godot4 --headless --path GodotProject --export-release "Android AAB" "../${EXPORT_DIR}/dharani.aab"
+      - name: Upload Windows EXE Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dharani-windows-exe
+          path: build_exports/dharani.exe
+      - name: Upload Android APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dharani-android-apk
+          path: build_exports/dharani.apk
+      - name: Upload Android AAB Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dharani-android-aab
+          path: build_exports/dharani.aab
+      - name: Upload Linux Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: dharani-linux-x86_64
+          path: build_exports/dharani.x86_64

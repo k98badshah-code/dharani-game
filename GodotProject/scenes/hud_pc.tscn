@@ -1,0 +1,336 @@
+[gd_scene load_steps=4 format=3 uid="uid://dharani_hud_pc"]
+
+[ext_resource type="Theme" path="res://resources/dharani_theme.tres" id="1_theme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_minimap_frame"]
+bg_color = Color(0.11, 0.14, 0.17, 0.9)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.8, 0.57, 0.2, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0.05, 0.03, 0.02, 0.55)
+shadow_size = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hotkey_chip"]
+content_margin_left = 8.0
+content_margin_top = 3.0
+content_margin_right = 8.0
+content_margin_bottom = 3.0
+bg_color = Color(0.36, 0.24, 0.14, 0.95)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9, 0.68, 0.22, 0.95)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="HudPC" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_theme")
+
+[node name="TopBarMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 66.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 0
+
+[node name="TopBarHBox" type="HBoxContainer" parent="TopBarMargin"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="ResourcePanel" type="PanelContainer" parent="TopBarMargin/TopBarHBox"]
+layout_mode = 2
+
+[node name="ResourceRow" type="HBoxContainer" parent="TopBarMargin/TopBarHBox/ResourcePanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="AnnaBox" type="HBoxContainer" parent="TopBarMargin/TopBarHBox/ResourcePanel/ResourceRow"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="AnnaLabel" type="Label" parent="TopBarMargin/TopBarHBox/ResourcePanel/ResourceRow/AnnaBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.36, 1)
+text = "RES_ANNA"
+
+[node name="AnnaValue" type="Label" parent="TopBarMargin/TopBarHBox/ResourcePanel/ResourceRow/AnnaBox"]
+layout_mode = 2
+text = "450"
+
+[node name="KashtaBox" type="HBoxContainer" parent="TopBarMargin/TopBarHBox/ResourcePanel/ResourceRow"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="KashtaLabel" type="Label" parent="TopBarMargin/TopBarHBox/ResourcePanel/ResourceRow/KashtaBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.64, 0.42, 1)
+text = "RES_KASHTA"
+
+[node name="KashtaValue" type="Label" parent="TopBarMargin/TopBarHBox/ResourcePanel/ResourceRow/KashtaBox"]
+layout_mode = 2
+text = "320"
+
+[node name="LohaBox" type="HBoxContainer" parent="TopBarMargin/TopBarHBox/ResourcePanel/ResourceRow"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="LohaLabel" type="Label" parent="TopBarMargin/TopBarHBox/ResourcePanel/ResourceRow/LohaBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.82, 0.88, 1)
+text = "RES_LOHA"
+
+[node name="LohaValue" type="Label" parent="TopBarMargin/TopBarHBox/ResourcePanel/ResourceRow/LohaBox"]
+layout_mode = 2
+text = "180"
+
+[node name="MudraBox" type="HBoxContainer" parent="TopBarMargin/TopBarHBox/ResourcePanel/ResourceRow"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="MudraLabel" type="Label" parent="TopBarMargin/TopBarHBox/ResourcePanel/ResourceRow/MudraBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.72, 0.14, 1)
+text = "RES_MUDRA"
+
+[node name="MudraValue" type="Label" parent="TopBarMargin/TopBarHBox/ResourcePanel/ResourceRow/MudraBox"]
+layout_mode = 2
+text = "240"
+
+[node name="JalaBox" type="HBoxContainer" parent="TopBarMargin/TopBarHBox/ResourcePanel/ResourceRow"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="JalaLabel" type="Label" parent="TopBarMargin/TopBarHBox/ResourcePanel/ResourceRow/JalaBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.78, 0.96, 1)
+text = "RES_JALA"
+
+[node name="JalaValue" type="Label" parent="TopBarMargin/TopBarHBox/ResourcePanel/ResourceRow/JalaBox"]
+layout_mode = 2
+text = "75%"
+
+[node name="DharmaBox" type="HBoxContainer" parent="TopBarMargin/TopBarHBox/ResourcePanel/ResourceRow"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="DharmaLabel" type="Label" parent="TopBarMargin/TopBarHBox/ResourcePanel/ResourceRow/DharmaBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.88, 0.62, 1)
+text = "RES_DHARMA"
+
+[node name="DharmaValue" type="Label" parent="TopBarMargin/TopBarHBox/ResourcePanel/ResourceRow/DharmaBox"]
+layout_mode = 2
+text = "60"
+
+[node name="TopSpacer" type="Control" parent="TopBarMargin/TopBarHBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="EpochSeasonBadge" type="PanelContainer" parent="TopBarMargin/TopBarHBox"]
+layout_mode = 2
+theme_type_variation = &"BadgePanel"
+
+[node name="BadgeRow" type="HBoxContainer" parent="TopBarMargin/TopBarHBox/EpochSeasonBadge"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="EpochLabel" type="Label" parent="TopBarMargin/TopBarHBox/EpochSeasonBadge/BadgeRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.82, 0.42, 1)
+text = "EPOCH_SHRENI"
+
+[node name="Divider" type="Label" parent="TopBarMargin/TopBarHBox/EpochSeasonBadge/BadgeRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.54, 0.22, 1)
+text = "|"
+
+[node name="SeasonLabel" type="Label" parent="TopBarMargin/TopBarHBox/EpochSeasonBadge/BadgeRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.56, 0.82, 0.98, 1)
+text = "SEASON_VARSHA"
+
+[node name="ModePill" type="PanelContainer" parent="TopBarMargin/TopBarHBox"]
+layout_mode = 2
+theme_type_variation = &"BadgePanel"
+
+[node name="ModeLabel" type="Label" parent="TopBarMargin/TopBarHBox/ModePill"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.88, 0.72, 1)
+text = "MODE_DRISHTI"
+
+[node name="BottomLeftMinimapAnchor" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -232.0
+offset_right = 232.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 16
+
+[node name="MinimapFrame" type="Panel" parent="BottomLeftMinimapAnchor"]
+custom_minimum_size = Vector2(216, 216)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_minimap_frame")
+
+[node name="MinimapHeader" type="Label" parent="BottomLeftMinimapAnchor/MinimapFrame"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 8.0
+offset_top = 6.0
+offset_right = -8.0
+offset_bottom = 28.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.9, 0.76, 0.46, 0.95)
+theme_override_font_sizes/font_size = 13
+text = "HUD_MINIMAP"
+horizontal_alignment = 1
+
+[node name="MinimapViewportPlaceholder" type="ColorRect" parent="BottomLeftMinimapAnchor/MinimapFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 28.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16, 0.21, 0.19, 0.92)
+
+[node name="BottomRightHotkeyAnchor" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = -188.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_constants/margin_left = 0
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="HotkeyCard" type="PanelContainer" parent="BottomRightHotkeyAnchor"]
+layout_mode = 2
+
+[node name="HotkeyList" type="VBoxContainer" parent="BottomRightHotkeyAnchor/HotkeyCard"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="RowTab" type="HBoxContainer" parent="BottomRightHotkeyAnchor/HotkeyCard/HotkeyList"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="KeyTab" type="PanelContainer" parent="BottomRightHotkeyAnchor/HotkeyCard/HotkeyList/RowTab"]
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hotkey_chip")
+
+[node name="KeyTabLabel" type="Label" parent="BottomRightHotkeyAnchor/HotkeyCard/HotkeyList/RowTab/KeyTab"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "[Tab]"
+horizontal_alignment = 1
+
+[node name="DescTab" type="Label" parent="BottomRightHotkeyAnchor/HotkeyCard/HotkeyList/RowTab"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "HUD_SWITCH_MODE"
+
+[node name="RowRally" type="HBoxContainer" parent="BottomRightHotkeyAnchor/HotkeyCard/HotkeyList"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="KeyR" type="PanelContainer" parent="BottomRightHotkeyAnchor/HotkeyCard/HotkeyList/RowRally"]
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hotkey_chip")
+
+[node name="KeyRLabel" type="Label" parent="BottomRightHotkeyAnchor/HotkeyCard/HotkeyList/RowRally/KeyR"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "[R]"
+horizontal_alignment = 1
+
+[node name="DescR" type="Label" parent="BottomRightHotkeyAnchor/HotkeyCard/HotkeyList/RowRally"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "HUD_RALLY"
+
+[node name="RowFormation" type="HBoxContainer" parent="BottomRightHotkeyAnchor/HotkeyCard/HotkeyList"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="KeyF" type="PanelContainer" parent="BottomRightHotkeyAnchor/HotkeyCard/HotkeyList/RowFormation"]
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hotkey_chip")
+
+[node name="KeyFLabel" type="Label" parent="BottomRightHotkeyAnchor/HotkeyCard/HotkeyList/RowFormation/KeyF"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "[F]"
+horizontal_alignment = 1
+
+[node name="DescF" type="Label" parent="BottomRightHotkeyAnchor/HotkeyCard/HotkeyList/RowFormation"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "HUD_BAAN"
+
+[node name="RowSlowMo" type="HBoxContainer" parent="BottomRightHotkeyAnchor/HotkeyCard/HotkeyList"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="KeySpace" type="PanelContainer" parent="BottomRightHotkeyAnchor/HotkeyCard/HotkeyList/RowSlowMo"]
+custom_minimum_size = Vector2(72, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hotkey_chip")
+
+[node name="KeySpaceLabel" type="Label" parent="BottomRightHotkeyAnchor/HotkeyCard/HotkeyList/RowSlowMo/KeySpace"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "[Space]"
+horizontal_alignment = 1
+
+[node name="DescSpace" type="Label" parent="BottomRightHotkeyAnchor/HotkeyCard/HotkeyList/RowSlowMo"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "HUD_SLOWMO"

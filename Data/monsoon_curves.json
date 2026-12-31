@@ -1,0 +1,144 @@
+{
+  "schema_version": "1.0.0",
+  "cycle_name": "dharani_monsoon_year",
+  "cycle_duration_sec": 360,
+  "resources_affected": [
+    "anna",
+    "kashta",
+    "loha",
+    "mudra",
+    "jala"
+  ],
+  "phases": {
+    "grishma": {
+      "display_name": "Grishma (Pre-Monsoon Drought)",
+      "duration_sec": 90,
+      "start_norm": 0.0,
+      "end_norm": 0.25,
+      "rainfall_intensity": 0.05,
+      "jala_refill_rate_mult": 0.35,
+      "jala_evaporation_mult": 1.65,
+      "mud_factor": 0.0,
+      "movement_mult_by_weight": {
+        "light": 1.04,
+        "medium": 1.02,
+        "heavy": 1.0,
+        "super_heavy": 1.0,
+        "wheeled": 1.03
+      },
+      "fire_damage_mult": 1.25,
+      "baan_ignition_chance": 0.96,
+      "baan_range_mult": 1.08,
+      "grass_fire_risk": 0.85,
+      "grass_fire_spread_rate": 1.45,
+      "visibility_mult": 1.0,
+      "anna_growth_mult": 0.82,
+      "river_ford_passable": true
+    },
+    "varsha": {
+      "display_name": "Varsha (Southwest Monsoon)",
+      "duration_sec": 110,
+      "start_norm": 0.25,
+      "end_norm": 0.5556,
+      "rainfall_intensity": 0.92,
+      "jala_refill_rate_mult": 2.35,
+      "jala_evaporation_mult": 0.2,
+      "mud_factor": 0.88,
+      "movement_mult_by_weight": {
+        "light": 0.92,
+        "medium": 0.84,
+        "heavy": 0.72,
+        "super_heavy": 0.62,
+        "wheeled": 0.68
+      },
+      "fire_damage_mult": 0.62,
+      "baan_ignition_chance": 0.58,
+      "baan_range_mult": 0.84,
+      "grass_fire_risk": 0.04,
+      "grass_fire_spread_rate": 0.1,
+      "visibility_mult": 0.76,
+      "anna_growth_mult": 1.28,
+      "river_ford_passable": false
+    },
+    "sharad": {
+      "display_name": "Sharad (Post-Monsoon Harvest)",
+      "duration_sec": 85,
+      "start_norm": 0.5556,
+      "end_norm": 0.7917,
+      "rainfall_intensity": 0.25,
+      "jala_refill_rate_mult": 1.05,
+      "jala_evaporation_mult": 0.75,
+      "mud_factor": 0.28,
+      "movement_mult_by_weight": {
+        "light": 1.0,
+        "medium": 0.97,
+        "heavy": 0.93,
+        "super_heavy": 0.9,
+        "wheeled": 0.94
+      },
+      "fire_damage_mult": 1.0,
+      "baan_ignition_chance": 0.86,
+      "baan_range_mult": 1.0,
+      "grass_fire_risk": 0.28,
+      "grass_fire_spread_rate": 0.65,
+      "visibility_mult": 0.96,
+      "anna_growth_mult": 1.2,
+      "river_ford_passable": true
+    },
+    "hemanta": {
+      "display_name": "Hemanta (Dry Campaign Season)",
+      "duration_sec": 75,
+      "start_norm": 0.7917,
+      "end_norm": 1.0,
+      "rainfall_intensity": 0.08,
+      "jala_refill_rate_mult": 0.65,
+      "jala_evaporation_mult": 1.05,
+      "mud_factor": 0.06,
+      "movement_mult_by_weight": {
+        "light": 1.02,
+        "medium": 1.01,
+        "heavy": 0.99,
+        "super_heavy": 0.98,
+        "wheeled": 1.01
+      },
+      "fire_damage_mult": 1.12,
+      "baan_ignition_chance": 0.92,
+      "baan_range_mult": 1.04,
+      "grass_fire_risk": 0.56,
+      "grass_fire_spread_rate": 1.05,
+      "visibility_mult": 0.94,
+      "anna_growth_mult": 0.95,
+      "river_ford_passable": true
+    }
+  },
+  "elevation_modifiers": {
+    "lowland": {
+      "mud_accumulation_mult": 1.25,
+      "jala_refill_mult": 1.2,
+      "grass_fire_risk_mult": 0.85
+    },
+    "plateau": {
+      "mud_accumulation_mult": 0.85,
+      "jala_refill_mult": 0.95,
+      "grass_fire_risk_mult": 1.15
+    },
+    "hill_fort": {
+      "mud_accumulation_mult": 0.55,
+      "jala_refill_mult": 0.9,
+      "grass_fire_risk_mult": 0.9
+    },
+    "causeway": {
+      "mud_accumulation_mult": 0.2,
+      "jala_refill_mult": 0.8,
+      "grass_fire_risk_mult": 0.35
+    }
+  },
+  "curves": {
+    "sample_points_norm": [0.0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875, 1.0],
+    "rainfall":           [0.05, 0.04, 0.35, 0.95, 0.90, 0.30, 0.15, 0.08, 0.05],
+    "jala_refill_mult":   [0.35, 0.30, 0.95, 2.40, 2.25, 1.10, 0.80, 0.65, 0.35],
+    "mud_factor":         [0.00, 0.00, 0.22, 0.88, 0.84, 0.32, 0.12, 0.06, 0.00],
+    "fire_dampening":     [1.25, 1.28, 0.98, 0.60, 0.64, 0.96, 1.06, 1.12, 1.25],
+    "grass_fire_risk":    [0.85, 0.92, 0.48, 0.04, 0.06, 0.26, 0.44, 0.58, 0.85]
+  }
+}

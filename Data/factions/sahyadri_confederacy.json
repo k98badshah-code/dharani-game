@@ -1,0 +1,64 @@
+{
+  "id": "sahyadri_confederacy",
+  "display_name": "Sahyadri Confederacy",
+  "subtitle": "Basalt Hill-Forts & Ganimi Kava Raiders",
+  "region": "Western Ghats Plateau & Escarpment",
+  "doctrines": [
+    "Fast Ganimi Kava horsemen harass supply lines and dismantle siege batteries.",
+    "Wax-sealed Baan fire rockets punish heavy elephant formations in dry seasons.",
+    "High-ground Durga strongholds economize Jala through basalt catch-tanks."
+  ],
+  "starting_resources": {
+    "anna": 280,
+    "kashta": 240,
+    "loha": 140,
+    "mudra": 180,
+    "jala": 200
+  },
+  "epoch_progression": {
+    "vasti": "Terraced ridge settlement harvesting Kashta bamboo and plateau millet.",
+    "shreni": "Spice-route guild post unlocking Ganimi stables and Baan workshops.",
+    "durga": "Basalt hill fortress commanding plateau vistas and iron-tipped rocketvolleys.",
+    "digvijaya": "Confederated march uniting mountain captains across seasonal passes."
+  },
+  "economy_modifiers": {
+    "anna_gather_mult": 0.96,
+    "kashta_gather_mult": 0.98,
+    "loha_gather_mult": 1.07,
+    "mudra_gather_mult": 1.08,
+    "jala_capture_mult": 0.98,
+    "build_speed_mult": 1.0
+  },
+  "military_modifiers": {
+    "infantry_hp_mult": 0.97,
+    "cavalry_speed_mult": 1.08,
+    "elephant_armor_mult": 0.96,
+    "ranged_range_mult": 1.04,
+    "siege_damage_mult": 0.96,
+    "rocket_splash_mult": 1.08,
+    "hero_aura_radius_mult": 1.0
+  },
+  "monsoon_traits": {
+    "varsha_mud_penalty_mult": 0.88,
+    "grishma_jala_drain_mult": 0.92,
+    "baan_damp_resistance": 1.12,
+    "stepwell_jala_refill_bonus": 0.98
+  },
+  "unique_mechanics": [
+    {
+      "id": "ganimi_kava_tempo",
+      "name": "Ganimi Kava Tempo",
+      "description": "Light cavalry suffer less mud slowdown and excel at flanking ranged and rocket squads."
+    },
+    {
+      "id": "wax_sealed_baan",
+      "name": "Wax-Sealed Baan Tubes",
+      "description": "Waterproofed iron rocket casings retain stronger ignition rates during Varsha squalls."
+    }
+  ],
+  "palette": {
+    "primary_hex": "#D96B27",
+    "secondary_hex": "#3B5249",
+    "accent_hex": "#E2C044"
+  }
+}

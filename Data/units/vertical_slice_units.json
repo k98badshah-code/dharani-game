@@ -1,0 +1,939 @@
+{
+  "schema_version": "1.0.0",
+  "units": [
+    {
+      "id": "mag_kunta_pikemen",
+      "display_name": "Kunta Phalanx",
+      "archetype": "pikemen_kunta",
+      "faction": "magadha_league",
+      "epoch": "shreni",
+      "role": "anti_cavalry",
+      "counter_tags": ["infantry", "anti_cavalry", "massed"],
+      "bonus_vs_tags": {
+        "cavalry": 2.1,
+        "elephant": 1.85
+      },
+      "cost": {
+        "anna": 65,
+        "kashta": 45,
+        "loha": 20,
+        "mudra": 10,
+        "jala": 15
+      },
+      "stats": {
+        "hp": 115,
+        "attack": 11,
+        "armor_melee": 3,
+        "armor_pierce": 1,
+        "range": 1.8,
+        "move_speed": 3.5,
+        "attack_cooldown": 1.15,
+        "train_time_sec": 14,
+        "pop_cost": 1,
+        "weight_class": "medium",
+        "damage_type": "melee",
+        "vision_range": 9.0,
+        "squad_logical_size": 8
+      },
+      "squad_visual_density": {
+        "phone_low": 4,
+        "phone_mid": 6,
+        "phone_high": 8,
+        "pc_low": 8,
+        "pc_mid": 12,
+        "pc_high": 16
+      },
+      "godot_budgets": {
+        "lod0_tris": 1050,
+        "lod1_tris": 520,
+        "lod2_tris": 220,
+        "max_bones": 24,
+        "texture_size_max": 512,
+        "draw_calls_per_squad": 1
+      },
+      "monsoon_affinities": {
+        "mud_sensitivity": 0.8,
+        "fire_weapon": false,
+        "jala_upkeep_per_min": 2.0
+      },
+      "abilities": ["brace_wall", "causeway_anchor"]
+    },
+    {
+      "id": "mag_ganimi_lancers",
+      "display_name": "Ashva Outriders",
+      "archetype": "light_cavalry_ganimi",
+      "faction": "magadha_league",
+      "epoch": "shreni",
+      "role": "light_cavalry",
+      "counter_tags": ["cavalry", "mobile"],
+      "bonus_vs_tags": {
+        "archer": 1.95,
+        "rocket": 2.15,
+        "siege": 2.2,
+        "worker": 1.6
+      },
+      "cost": {
+        "anna": 85,
+        "kashta": 25,
+        "loha": 35,
+        "mudra": 30,
+        "jala": 25
+      },
+      "stats": {
+        "hp": 128,
+        "attack": 13,
+        "armor_melee": 2,
+        "armor_pierce": 3,
+        "range": 1.4,
+        "move_speed": 6.4,
+        "attack_cooldown": 1.0,
+        "train_time_sec": 17,
+        "pop_cost": 2,
+        "weight_class": "heavy",
+        "damage_type": "melee",
+        "vision_range": 12.0,
+        "squad_logical_size": 5
+      },
+      "squad_visual_density": {
+        "phone_low": 3,
+        "phone_mid": 4,
+        "phone_high": 5,
+        "pc_low": 5,
+        "pc_mid": 8,
+        "pc_high": 10
+      },
+      "godot_budgets": {
+        "lod0_tris": 1850,
+        "lod1_tris": 920,
+        "lod2_tris": 380,
+        "max_bones": 36,
+        "texture_size_max": 1024,
+        "draw_calls_per_squad": 2
+      },
+      "monsoon_affinities": {
+        "mud_sensitivity": 1.05,
+        "fire_weapon": false,
+        "jala_upkeep_per_min": 4.0
+      },
+      "abilities": ["flank_charge"]
+    },
+    {
+      "id": "mag_gaja_mahout",
+      "display_name": "Gaja War Elephant",
+      "archetype": "war_elephant_mahout",
+      "faction": "magadha_league",
+      "epoch": "durga",
+      "role": "heavy_shock",
+      "counter_tags": ["elephant", "heavy", "armored"],
+      "bonus_vs_tags": {
+        "infantry": 1.45,
+        "building": 2.4,
+        "siege": 1.9
+      },
+      "cost": {
+        "anna": 180,
+        "kashta": 70,
+        "loha": 95,
+        "mudra": 85,
+        "jala": 55
+      },
+      "stats": {
+        "hp": 520,
+        "attack": 38,
+        "armor_melee": 6,
+        "armor_pierce": 6,
+        "range": 2.0,
+        "move_speed": 3.4,
+        "attack_cooldown": 1.95,
+        "train_time_sec": 30,
+        "pop_cost": 4,
+        "weight_class": "super_heavy",
+        "damage_type": "trample",
+        "vision_range": 10.5,
+        "squad_logical_size": 2,
+        "splash_radius": 2.2
+      },
+      "squad_visual_density": {
+        "phone_low": 1,
+        "phone_mid": 1,
+        "phone_high": 2,
+        "pc_low": 2,
+        "pc_mid": 3,
+        "pc_high": 4
+      },
+      "godot_budgets": {
+        "lod0_tris": 4100,
+        "lod1_tris": 2050,
+        "lod2_tris": 860,
+        "max_bones": 52,
+        "texture_size_max": 1024,
+        "draw_calls_per_squad": 3
+      },
+      "monsoon_affinities": {
+        "mud_sensitivity": 1.25,
+        "fire_weapon": false,
+        "jala_upkeep_per_min": 8.0
+      },
+      "abilities": ["iron_howdah_trample", "rampart_crush"]
+    },
+    {
+      "id": "mag_dhanurdhar_archers",
+      "display_name": "Dhanurdhar Archers",
+      "archetype": "archers",
+      "faction": "magadha_league",
+      "epoch": "vasti",
+      "role": "ranged_skirmish",
+      "counter_tags": ["archer", "ranged", "massed"],
+      "bonus_vs_tags": {
+        "anti_cavalry": 1.75,
+        "infantry": 1.35,
+        "worker": 1.4
+      },
+      "cost": {
+        "anna": 45,
+        "kashta": 55,
+        "loha": 10,
+        "mudra": 20,
+        "jala": 10
+      },
+      "stats": {
+        "hp": 76,
+        "attack": 11,
+        "armor_melee": 1,
+        "armor_pierce": 1,
+        "range": 11.5,
+        "move_speed": 3.8,
+        "attack_cooldown": 1.35,
+        "train_time_sec": 12,
+        "pop_cost": 1,
+        "weight_class": "light",
+        "damage_type": "pierce",
+        "vision_range": 13.0,
+        "squad_logical_size": 8
+      },
+      "squad_visual_density": {
+        "phone_low": 4,
+        "phone_mid": 6,
+        "phone_high": 8,
+        "pc_low": 8,
+        "pc_mid": 12,
+        "pc_high": 16
+      },
+      "godot_budgets": {
+        "lod0_tris": 980,
+        "lod1_tris": 480,
+        "lod2_tris": 210,
+        "max_bones": 24,
+        "texture_size_max": 512,
+        "draw_calls_per_squad": 1
+      },
+      "monsoon_affinities": {
+        "mud_sensitivity": 0.65,
+        "fire_weapon": false,
+        "jala_upkeep_per_min": 2.0
+      },
+      "abilities": ["volley_arc"]
+    },
+    {
+      "id": "mag_baan_rocketeers",
+      "display_name": "Baan Rocket Battery",
+      "archetype": "baan_rocketeers",
+      "faction": "magadha_league",
+      "epoch": "durga",
+      "role": "rocket_artillery",
+      "counter_tags": ["rocket", "ranged", "artillery"],
+      "bonus_vs_tags": {
+        "elephant": 2.35,
+        "massed": 1.65,
+        "building": 1.5
+      },
+      "cost": {
+        "anna": 45,
+        "kashta": 60,
+        "loha": 65,
+        "mudra": 55,
+        "jala": 15
+      },
+      "stats": {
+        "hp": 70,
+        "attack": 22,
+        "armor_melee": 0,
+        "armor_pierce": 1,
+        "range": 13.5,
+        "move_speed": 3.2,
+        "attack_cooldown": 2.8,
+        "train_time_sec": 22,
+        "pop_cost": 2,
+        "weight_class": "medium",
+        "damage_type": "fire_rocket",
+        "vision_range": 14.0,
+        "squad_logical_size": 4,
+        "splash_radius": 2.8
+      },
+      "squad_visual_density": {
+        "phone_low": 2,
+        "phone_mid": 3,
+        "phone_high": 4,
+        "pc_low": 4,
+        "pc_mid": 6,
+        "pc_high": 8
+      },
+      "godot_budgets": {
+        "lod0_tris": 1280,
+        "lod1_tris": 640,
+        "lod2_tris": 280,
+        "max_bones": 26,
+        "texture_size_max": 512,
+        "draw_calls_per_squad": 2
+      },
+      "monsoon_affinities": {
+        "mud_sensitivity": 0.9,
+        "fire_weapon": true,
+        "jala_upkeep_per_min": 2.0
+      },
+      "abilities": ["whistling_salvo", "grass_ignite"]
+    },
+    {
+      "id": "mag_yantra_catapult",
+      "display_name": "Yantra Mangonel",
+      "archetype": "yantra_catapult",
+      "faction": "magadha_league",
+      "epoch": "durga",
+      "role": "siege_engine",
+      "counter_tags": ["siege", "wheeled"],
+      "bonus_vs_tags": {
+        "building": 3.2,
+        "massed": 1.85,
+        "archer": 1.5
+      },
+      "cost": {
+        "anna": 30,
+        "kashta": 125,
+        "loha": 80,
+        "mudra": 65,
+        "jala": 10
+      },
+      "stats": {
+        "hp": 190,
+        "attack": 52,
+        "armor_melee": 1,
+        "armor_pierce": 8,
+        "range": 16.5,
+        "move_speed": 2.1,
+        "attack_cooldown": 4.2,
+        "train_time_sec": 34,
+        "pop_cost": 3,
+        "weight_class": "wheeled",
+        "damage_type": "siege",
+        "vision_range": 15.0,
+        "squad_logical_size": 1,
+        "splash_radius": 3.2
+      },
+      "squad_visual_density": {
+        "phone_low": 1,
+        "phone_mid": 1,
+        "phone_high": 1,
+        "pc_low": 1,
+        "pc_mid": 1,
+        "pc_high": 2
+      },
+      "godot_budgets": {
+        "lod0_tris": 2400,
+        "lod1_tris": 1150,
+        "lod2_tris": 460,
+        "max_bones": 18,
+        "texture_size_max": 1024,
+        "draw_calls_per_squad": 2
+      },
+      "monsoon_affinities": {
+        "mud_sensitivity": 1.35,
+        "fire_weapon": false,
+        "jala_upkeep_per_min": 1.0
+      },
+      "abilities": ["counterweight_barrage"]
+    },
+    {
+      "id": "mag_shreni_cart",
+      "display_name": "Shreni Guild Cart",
+      "archetype": "worker_guild_cart",
+      "faction": "magadha_league",
+      "epoch": "vasti",
+      "role": "economy_worker",
+      "counter_tags": ["worker", "economy"],
+      "bonus_vs_tags": {
+        "building": 0.6
+      },
+      "cost": {
+        "anna": 50,
+        "kashta": 25,
+        "loha": 0,
+        "mudra": 0,
+        "jala": 5
+      },
+      "stats": {
+        "hp": 90,
+        "attack": 3,
+        "armor_melee": 0,
+        "armor_pierce": 1,
+        "range": 1.2,
+        "move_speed": 3.7,
+        "attack_cooldown": 1.8,
+        "train_time_sec": 11,
+        "pop_cost": 1,
+        "weight_class": "wheeled",
+        "damage_type": "melee",
+        "vision_range": 8.0,
+        "squad_logical_size": 2,
+        "gather_rate_mult": 1.06
+      },
+      "squad_visual_density": {
+        "phone_low": 1,
+        "phone_mid": 1,
+        "phone_high": 2,
+        "pc_low": 2,
+        "pc_mid": 2,
+        "pc_high": 3
+      },
+      "godot_budgets": {
+        "lod0_tris": 1150,
+        "lod1_tris": 560,
+        "lod2_tris": 240,
+        "max_bones": 20,
+        "texture_size_max": 512,
+        "draw_calls_per_squad": 1
+      },
+      "monsoon_affinities": {
+        "mud_sensitivity": 0.95,
+        "fire_weapon": false,
+        "jala_upkeep_per_min": 1.5
+      },
+      "abilities": ["construct_stepwell", "haul_anna"]
+    },
+    {
+      "id": "mag_senapati_hero",
+      "display_name": "Magadha Senapati",
+      "archetype": "senapati_hero",
+      "faction": "magadha_league",
+      "epoch": "digvijaya",
+      "role": "hero_commander",
+      "counter_tags": ["hero", "heavy", "command"],
+      "bonus_vs_tags": {
+        "infantry": 1.35,
+        "cavalry": 1.25
+      },
+      "cost": {
+        "anna": 140,
+        "kashta": 40,
+        "loha": 90,
+        "mudra": 120,
+        "jala": 35
+      },
+      "stats": {
+        "hp": 460,
+        "attack": 32,
+        "armor_melee": 5,
+        "armor_pierce": 5,
+        "range": 1.9,
+        "move_speed": 4.9,
+        "attack_cooldown": 1.25,
+        "train_time_sec": 38,
+        "pop_cost": 2,
+        "weight_class": "heavy",
+        "damage_type": "command",
+        "vision_range": 15.0,
+        "squad_logical_size": 1,
+        "aura_radius": 10.5,
+        "aura_damage_mult": 1.15
+      },
+      "squad_visual_density": {
+        "phone_low": 1,
+        "phone_mid": 1,
+        "phone_high": 1,
+        "pc_low": 1,
+        "pc_mid": 2,
+        "pc_high": 3
+      },
+      "godot_budgets": {
+        "lod0_tris": 3200,
+        "lod1_tris": 1500,
+        "lod2_tris": 620,
+        "max_bones": 48,
+        "texture_size_max": 1024,
+        "draw_calls_per_squad": 2
+      },
+      "monsoon_affinities": {
+        "mud_sensitivity": 0.75,
+        "fire_weapon": false,
+        "jala_upkeep_per_min": 3.0
+      },
+      "abilities": ["conch_rally", "imperial_standard"]
+    },
+    {
+      "id": "sah_kunta_pikemen",
+      "display_name": "Ghat Kunta Guard",
+      "archetype": "pikemen_kunta",
+      "faction": "sahyadri_confederacy",
+      "epoch": "shreni",
+      "role": "anti_cavalry",
+      "counter_tags": ["infantry", "anti_cavalry", "massed"],
+      "bonus_vs_tags": {
+        "cavalry": 2.05,
+        "elephant": 1.9
+      },
+      "cost": {
+        "anna": 60,
+        "kashta": 45,
+        "loha": 22,
+        "mudra": 10,
+        "jala": 13
+      },
+      "stats": {
+        "hp": 111,
+        "attack": 11.2,
+        "armor_melee": 3,
+        "armor_pierce": 1,
+        "range": 1.8,
+        "move_speed": 3.7,
+        "attack_cooldown": 1.11,
+        "train_time_sec": 13,
+        "pop_cost": 1,
+        "weight_class": "medium",
+        "damage_type": "melee",
+        "vision_range": 9.5,
+        "squad_logical_size": 8
+      },
+      "squad_visual_density": {
+        "phone_low": 4,
+        "phone_mid": 6,
+        "phone_high": 8,
+        "pc_low": 8,
+        "pc_mid": 12,
+        "pc_high": 16
+      },
+      "godot_budgets": {
+        "lod0_tris": 1020,
+        "lod1_tris": 500,
+        "lod2_tris": 210,
+        "max_bones": 24,
+        "texture_size_max": 512,
+        "draw_calls_per_squad": 1
+      },
+      "monsoon_affinities": {
+        "mud_sensitivity": 0.65,
+        "fire_weapon": false,
+        "jala_upkeep_per_min": 1.8
+      },
+      "abilities": ["terrace_brace", "ridge_hold"]
+    },
+    {
+      "id": "sah_ganimi_kava",
+      "display_name": "Ganimi Kava Raiders",
+      "archetype": "light_cavalry_ganimi",
+      "faction": "sahyadri_confederacy",
+      "epoch": "shreni",
+      "role": "light_cavalry",
+      "counter_tags": ["cavalry", "mobile"],
+      "bonus_vs_tags": {
+        "archer": 2.05,
+        "rocket": 2.2,
+        "siege": 2.25,
+        "worker": 1.75
+      },
+      "cost": {
+        "anna": 80,
+        "kashta": 25,
+        "loha": 32,
+        "mudra": 35,
+        "jala": 22
+      },
+      "stats": {
+        "hp": 120,
+        "attack": 13.4,
+        "armor_melee": 2,
+        "armor_pierce": 3,
+        "range": 1.4,
+        "move_speed": 7.0,
+        "attack_cooldown": 0.95,
+        "train_time_sec": 16,
+        "pop_cost": 2,
+        "weight_class": "light",
+        "damage_type": "melee",
+        "vision_range": 13.5,
+        "squad_logical_size": 5
+      },
+      "squad_visual_density": {
+        "phone_low": 3,
+        "phone_mid": 4,
+        "phone_high": 5,
+        "pc_low": 5,
+        "pc_mid": 8,
+        "pc_high": 10
+      },
+      "godot_budgets": {
+        "lod0_tris": 1780,
+        "lod1_tris": 880,
+        "lod2_tris": 360,
+        "max_bones": 36,
+        "texture_size_max": 1024,
+        "draw_calls_per_squad": 2
+      },
+      "monsoon_affinities": {
+        "mud_sensitivity": 0.72,
+        "fire_weapon": false,
+        "jala_upkeep_per_min": 3.5
+      },
+      "abilities": ["hit_and_fade", "supply_raid"]
+    },
+    {
+      "id": "sah_gaja_mahout",
+      "display_name": "Deccan Tusker Mahout",
+      "archetype": "war_elephant_mahout",
+      "faction": "sahyadri_confederacy",
+      "epoch": "durga",
+      "role": "heavy_shock",
+      "counter_tags": ["elephant", "heavy", "armored"],
+      "bonus_vs_tags": {
+        "infantry": 1.45,
+        "building": 2.3,
+        "siege": 1.85
+      },
+      "cost": {
+        "anna": 175,
+        "kashta": 68,
+        "loha": 88,
+        "mudra": 82,
+        "jala": 52
+      },
+      "stats": {
+        "hp": 495,
+        "attack": 36,
+        "armor_melee": 5,
+        "armor_pierce": 5,
+        "range": 2.0,
+        "move_speed": 3.6,
+        "attack_cooldown": 1.9,
+        "train_time_sec": 29,
+        "pop_cost": 4,
+        "weight_class": "super_heavy",
+        "damage_type": "trample",
+        "vision_range": 10.5,
+        "squad_logical_size": 2,
+        "splash_radius": 2.1
+      },
+      "squad_visual_density": {
+        "phone_low": 1,
+        "phone_mid": 1,
+        "phone_high": 2,
+        "pc_low": 2,
+        "pc_mid": 3,
+        "pc_high": 4
+      },
+      "godot_budgets": {
+        "lod0_tris": 3880,
+        "lod1_tris": 1920,
+        "lod2_tris": 820,
+        "max_bones": 50,
+        "texture_size_max": 1024,
+        "draw_calls_per_squad": 3
+      },
+      "monsoon_affinities": {
+        "mud_sensitivity": 1.1,
+        "fire_weapon": false,
+        "jala_upkeep_per_min": 7.5
+      },
+      "abilities": ["chain_flail_sweep"]
+    },
+    {
+      "id": "sah_ghat_archers",
+      "display_name": "Sahyadri Bowmen",
+      "archetype": "archers",
+      "faction": "sahyadri_confederacy",
+      "epoch": "vasti",
+      "role": "ranged_skirmish",
+      "counter_tags": ["archer", "ranged", "massed"],
+      "bonus_vs_tags": {
+        "anti_cavalry": 1.75,
+        "infantry": 1.35,
+        "worker": 1.45
+      },
+      "cost": {
+        "anna": 44,
+        "kashta": 54,
+        "loha": 12,
+        "mudra": 20,
+        "jala": 10
+      },
+      "stats": {
+        "hp": 75,
+        "attack": 11.2,
+        "armor_melee": 1,
+        "armor_pierce": 1,
+        "range": 12.2,
+        "move_speed": 4.0,
+        "attack_cooldown": 1.3,
+        "train_time_sec": 12,
+        "pop_cost": 1,
+        "weight_class": "light",
+        "damage_type": "pierce",
+        "vision_range": 13.5,
+        "squad_logical_size": 8
+      },
+      "squad_visual_density": {
+        "phone_low": 4,
+        "phone_mid": 6,
+        "phone_high": 8,
+        "pc_low": 8,
+        "pc_mid": 12,
+        "pc_high": 16
+      },
+      "godot_budgets": {
+        "lod0_tris": 940,
+        "lod1_tris": 460,
+        "lod2_tris": 200,
+        "max_bones": 24,
+        "texture_size_max": 512,
+        "draw_calls_per_squad": 1
+      },
+      "monsoon_affinities": {
+        "mud_sensitivity": 0.55,
+        "fire_weapon": false,
+        "jala_upkeep_per_min": 1.8
+      },
+      "abilities": ["ridge_volley"]
+    },
+    {
+      "id": "sah_baan_rocketeers",
+      "display_name": "Wax-Sealed Baan Crew",
+      "archetype": "baan_rocketeers",
+      "faction": "sahyadri_confederacy",
+      "epoch": "durga",
+      "role": "rocket_artillery",
+      "counter_tags": ["rocket", "ranged", "artillery"],
+      "bonus_vs_tags": {
+        "elephant": 2.45,
+        "massed": 1.72,
+        "building": 1.55
+      },
+      "cost": {
+        "anna": 45,
+        "kashta": 58,
+        "loha": 68,
+        "mudra": 58,
+        "jala": 14
+      },
+      "stats": {
+        "hp": 74,
+        "attack": 24,
+        "armor_melee": 0,
+        "armor_pierce": 1,
+        "range": 14.1,
+        "move_speed": 3.4,
+        "attack_cooldown": 2.65,
+        "train_time_sec": 21,
+        "pop_cost": 2,
+        "weight_class": "medium",
+        "damage_type": "fire_rocket",
+        "vision_range": 14.5,
+        "squad_logical_size": 4,
+        "splash_radius": 3.0
+      },
+      "squad_visual_density": {
+        "phone_low": 2,
+        "phone_mid": 3,
+        "phone_high": 4,
+        "pc_low": 4,
+        "pc_mid": 6,
+        "pc_high": 8
+      },
+      "godot_budgets": {
+        "lod0_tris": 1320,
+        "lod1_tris": 660,
+        "lod2_tris": 290,
+        "max_bones": 26,
+        "texture_size_max": 512,
+        "draw_calls_per_squad": 2
+      },
+      "monsoon_affinities": {
+        "mud_sensitivity": 0.78,
+        "fire_weapon": true,
+        "jala_upkeep_per_min": 2.0
+      },
+      "abilities": ["sealed_salvo", "dry_scrub_blaze"]
+    },
+    {
+      "id": "sah_yantra_catapult",
+      "display_name": "Basalt Yantra Sling",
+      "archetype": "yantra_catapult",
+      "faction": "sahyadri_confederacy",
+      "epoch": "durga",
+      "role": "siege_engine",
+      "counter_tags": ["siege", "wheeled"],
+      "bonus_vs_tags": {
+        "building": 3.0,
+        "massed": 1.8,
+        "archer": 1.5
+      },
+      "cost": {
+        "anna": 30,
+        "kashta": 120,
+        "loha": 78,
+        "mudra": 64,
+        "jala": 10
+      },
+      "stats": {
+        "hp": 182,
+        "attack": 49,
+        "armor_melee": 1,
+        "armor_pierce": 7,
+        "range": 16.0,
+        "move_speed": 2.3,
+        "attack_cooldown": 4.1,
+        "train_time_sec": 32,
+        "pop_cost": 3,
+        "weight_class": "wheeled",
+        "damage_type": "siege",
+        "vision_range": 15.0,
+        "squad_logical_size": 1,
+        "splash_radius": 3.0
+      },
+      "squad_visual_density": {
+        "phone_low": 1,
+        "phone_mid": 1,
+        "phone_high": 1,
+        "pc_low": 1,
+        "pc_mid": 1,
+        "pc_high": 2
+      },
+      "godot_budgets": {
+        "lod0_tris": 2250,
+        "lod1_tris": 1080,
+        "lod2_tris": 440,
+        "max_bones": 18,
+        "texture_size_max": 1024,
+        "draw_calls_per_squad": 2
+      },
+      "monsoon_affinities": {
+        "mud_sensitivity": 1.15,
+        "fire_weapon": false,
+        "jala_upkeep_per_min": 1.0
+      },
+      "abilities": ["basalt_arc"]
+    },
+    {
+      "id": "sah_guild_cart",
+      "display_name": "Ghat Caravan Cart",
+      "archetype": "worker_guild_cart",
+      "faction": "sahyadri_confederacy",
+      "epoch": "vasti",
+      "role": "economy_worker",
+      "counter_tags": ["worker", "economy"],
+      "bonus_vs_tags": {
+        "building": 0.6
+      },
+      "cost": {
+        "anna": 48,
+        "kashta": 24,
+        "loha": 0,
+        "mudra": 4,
+        "jala": 5
+      },
+      "stats": {
+        "hp": 86,
+        "attack": 3,
+        "armor_melee": 0,
+        "armor_pierce": 1,
+        "range": 1.2,
+        "move_speed": 4.0,
+        "attack_cooldown": 1.75,
+        "train_time_sec": 11,
+        "pop_cost": 1,
+        "weight_class": "wheeled",
+        "damage_type": "melee",
+        "vision_range": 8.5,
+        "squad_logical_size": 2,
+        "gather_rate_mult": 1.04
+      },
+      "squad_visual_density": {
+        "phone_low": 1,
+        "phone_mid": 1,
+        "phone_high": 2,
+        "pc_low": 2,
+        "pc_mid": 2,
+        "pc_high": 3
+      },
+      "godot_budgets": {
+        "lod0_tris": 1100,
+        "lod1_tris": 540,
+        "lod2_tris": 230,
+        "max_bones": 20,
+        "texture_size_max": 512,
+        "draw_calls_per_squad": 1
+      },
+      "monsoon_affinities": {
+        "mud_sensitivity": 0.8,
+        "fire_weapon": false,
+        "jala_upkeep_per_min": 1.2
+      },
+      "abilities": ["construct_cistern", "haul_spices"]
+    },
+    {
+      "id": "sah_senapati_hero",
+      "display_name": "Sahyadri Senapati",
+      "archetype": "senapati_hero",
+      "faction": "sahyadri_confederacy",
+      "epoch": "digvijaya",
+      "role": "hero_commander",
+      "counter_tags": ["hero", "heavy", "command"],
+      "bonus_vs_tags": {
+        "infantry": 1.35,
+        "cavalry": 1.25
+      },
+      "cost": {
+        "anna": 135,
+        "kashta": 38,
+        "loha": 88,
+        "mudra": 122,
+        "jala": 32
+      },
+      "stats": {
+        "hp": 435,
+        "attack": 31,
+        "armor_melee": 5,
+        "armor_pierce": 4,
+        "range": 1.9,
+        "move_speed": 5.3,
+        "attack_cooldown": 1.2,
+        "train_time_sec": 36,
+        "pop_cost": 2,
+        "weight_class": "heavy",
+        "damage_type": "command",
+        "vision_range": 15.5,
+        "squad_logical_size": 1,
+        "aura_radius": 10.0,
+        "aura_damage_mult": 1.14
+      },
+      "squad_visual_density": {
+        "phone_low": 1,
+        "phone_mid": 1,
+        "phone_high": 1,
+        "pc_low": 1,
+        "pc_mid": 2,
+        "pc_high": 3
+      },
+      "godot_budgets": {
+        "lod0_tris": 3050,
+        "lod1_tris": 1440,
+        "lod2_tris": 600,
+        "max_bones": 46,
+        "texture_size_max": 1024,
+        "draw_calls_per_squad": 2
+      },
+      "monsoon_affinities": {
+        "mud_sensitivity": 0.65,
+        "fire_weapon": false,
+        "jala_upkeep_per_min": 2.8
+      },
+      "abilities": ["bhagwa_rally", "pass_ambush"]
+    }
+  ]
+}

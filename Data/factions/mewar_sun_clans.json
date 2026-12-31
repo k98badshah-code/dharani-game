@@ -1,0 +1,64 @@
+{
+  "id": "mewar_sun_clans",
+  "display_name": "Mewar Sun Clans",
+  "subtitle": "Desert Kund Cisterns & Shock-Lance Cavalry",
+  "region": "Aravalli Ridge & Semi-Arid Highlands",
+  "doctrines": [
+    "Subterranean Kund cisterns guard precious Jala against relentless Grishma heat.",
+    "Armored shock-lance cavalry shatter exposed infantry lines across open flats.",
+    "Last Stand morale keeps clan banners fighting hard when outnumbered."
+  ],
+  "starting_resources": {
+    "anna": 275,
+    "kashta": 225,
+    "loha": 150,
+    "mudra": 150,
+    "jala": 215
+  },
+  "epoch_progression": {
+    "vasti": "Hillside clan stead centered on a walled Kund tank and millet plots.",
+    "shreni": "Caravan fort training armored outriders and Aravalli bowmen.",
+    "durga": "Red-sandstone citadel commanding mountain passes and steel forges.",
+    "digvijaya": "Solar confederation uniting Rajput bannermen under grand Senapatis."
+  },
+  "economy_modifiers": {
+    "anna_gather_mult": 0.94,
+    "kashta_gather_mult": 0.94,
+    "loha_gather_mult": 1.1,
+    "mudra_gather_mult": 1.0,
+    "jala_capture_mult": 1.06,
+    "build_speed_mult": 1.04
+  },
+  "military_modifiers": {
+    "infantry_hp_mult": 1.02,
+    "cavalry_speed_mult": 1.12,
+    "elephant_armor_mult": 0.95,
+    "ranged_range_mult": 1.0,
+    "siege_damage_mult": 0.96,
+    "rocket_splash_mult": 0.94,
+    "hero_aura_radius_mult": 1.1
+  },
+  "monsoon_traits": {
+    "varsha_mud_penalty_mult": 1.04,
+    "grishma_jala_drain_mult": 0.82,
+    "baan_damp_resistance": 0.96,
+    "stepwell_jala_refill_bonus": 1.08
+  },
+  "unique_mechanics": [
+    {
+      "id": "desert_kund_cisterns",
+      "name": "Desert Kund Cisterns",
+      "description": "Deep shaded Kund reservoirs cut Grishma Jala evaporation and sustain garrisons through dry sieges."
+    },
+    {
+      "id": "last_stand_morale",
+      "name": "Last Stand Banner",
+      "description": "Shock-lance cavalry and Senapati retainers resist morale collapse and hit harder when fighting near a Durga."
+    }
+  ],
+  "palette": {
+    "primary_hex": "#B83B2A",
+    "secondary_hex": "#F0A830",
+    "accent_hex": "#2B2D42"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "kaveri_maritime",
+  "display_name": "Kaveri Maritime Union",
+  "subtitle": "Eri Tank Networks & Bronze Spear Phalanxes",
+  "region": "Kaveri Delta & Coromandel Coast",
+  "doctrines": [
+    "Cascading Eri reservoirs retain Jala reserves across dry Grishma months.",
+    "Disciplined bronze-tipped spear phalanxes anchor flooded delta causeways.",
+    "Outrigger merchant-war galleys accelerate coastal raiding under Varsha winds."
+  ],
+  "starting_resources": {
+    "anna": 300,
+    "kashta": 250,
+    "loha": 110,
+    "mudra": 170,
+    "jala": 250
+  },
+  "epoch_progression": {
+    "vasti": "Delta fishing hamlet linked by sluiced Eri ponds and coconut groves.",
+    "shreni": "Port-guild emporium fielding bronze spear levies and coastal skiffs.",
+    "durga": "Granite sea-bastion safeguarding monsoon trade lanes and granaries.",
+    "digvijaya": "Maritime thalassocracy projecting naval fleets across eastern gulfs."
+  },
+  "economy_modifiers": {
+    "anna_gather_mult": 1.07,
+    "kashta_gather_mult": 1.02,
+    "loha_gather_mult": 0.94,
+    "mudra_gather_mult": 1.06,
+    "jala_capture_mult": 1.14,
+    "build_speed_mult": 1.02
+  },
+  "military_modifiers": {
+    "infantry_hp_mult": 1.06,
+    "cavalry_speed_mult": 0.94,
+    "elephant_armor_mult": 1.02,
+    "ranged_range_mult": 1.02,
+    "siege_damage_mult": 0.98,
+    "rocket_splash_mult": 0.96,
+    "hero_aura_radius_mult": 1.04
+  },
+  "monsoon_traits": {
+    "varsha_mud_penalty_mult": 0.9,
+    "grishma_jala_drain_mult": 0.86,
+    "baan_damp_resistance": 0.98,
+    "stepwell_jala_refill_bonus": 1.18
+  },
+  "unique_mechanics": [
+    {
+      "id": "eri_water_retention",
+      "name": "Eri Cascade Retention",
+      "description": "Linked delta Eri tanks preserve Jala longer in Grishma drought and boost Anna yields after Varsha rains."
+    },
+    {
+      "id": "monsoon_naval_speed",
+      "name": "Monsoon Trade Winds",
+      "description": "Coastal ships and amphibious transports move faster during Varsha squalls while bronze spear phalanxes brace crossings."
+    }
+  ],
+  "palette": {
+    "primary_hex": "#1B6B7A",
+    "secondary_hex": "#D8A24A",
+    "accent_hex": "#C84B31"
+  }
+}

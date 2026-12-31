@@ -1,0 +1,338 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://dharani-game.local/schemas/unit_schema.json",
+  "title": "DHARANI Unit Squad Schema",
+  "description": "Strict schema for vertical-slice and production unit squads in DHARANI: Monsoon & Steel.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "display_name",
+    "faction",
+    "epoch",
+    "role",
+    "counter_tags",
+    "bonus_vs_tags",
+    "cost",
+    "stats",
+    "squad_visual_density",
+    "godot_budgets"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{2,48}$"
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 64
+    },
+    "archetype": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 48
+    },
+    "faction": {
+      "type": "string",
+      "enum": [
+        "magadha_league",
+        "sahyadri_confederacy"
+      ]
+    },
+    "epoch": {
+      "type": "string",
+      "enum": [
+        "vasti",
+        "shreni",
+        "durga",
+        "digvijaya"
+      ]
+    },
+    "role": {
+      "type": "string",
+      "enum": [
+        "anti_cavalry",
+        "light_cavalry",
+        "heavy_shock",
+        "ranged_skirmish",
+        "rocket_artillery",
+        "siege_engine",
+        "economy_worker",
+        "hero_commander"
+      ]
+    },
+    "counter_tags": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z_]+$"
+      }
+    },
+    "bonus_vs_tags": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "number",
+        "minimum": 0.5,
+        "maximum": 4.0
+      }
+    },
+    "cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "anna",
+        "kashta",
+        "loha",
+        "mudra",
+        "jala"
+      ],
+      "properties": {
+        "anna": {
+          "type": "number",
+          "minimum": 0
+        },
+        "kashta": {
+          "type": "number",
+          "minimum": 0
+        },
+        "loha": {
+          "type": "number",
+          "minimum": 0
+        },
+        "mudra": {
+          "type": "number",
+          "minimum": 0
+        },
+        "jala": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hp",
+        "attack",
+        "armor_melee",
+        "armor_pierce",
+        "range",
+        "move_speed",
+        "attack_cooldown",
+        "train_time_sec",
+        "pop_cost",
+        "weight_class",
+        "damage_type",
+        "vision_range",
+        "squad_logical_size"
+      ],
+      "properties": {
+        "hp": {
+          "type": "number",
+          "minimum": 1
+        },
+        "attack": {
+          "type": "number",
+          "minimum": 0
+        },
+        "armor_melee": {
+          "type": "number",
+          "minimum": 0
+        },
+        "armor_pierce": {
+          "type": "number",
+          "minimum": 0
+        },
+        "range": {
+          "type": "number",
+          "minimum": 0.5
+        },
+        "move_speed": {
+          "type": "number",
+          "minimum": 0.5
+        },
+        "attack_cooldown": {
+          "type": "number",
+          "minimum": 0.2
+        },
+        "train_time_sec": {
+          "type": "number",
+          "minimum": 1
+        },
+        "pop_cost": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10
+        },
+        "weight_class": {
+          "type": "string",
+          "enum": [
+            "light",
+            "medium",
+            "heavy",
+            "super_heavy",
+            "wheeled"
+          ]
+        },
+        "damage_type": {
+          "type": "string",
+          "enum": [
+            "melee",
+            "pierce",
+            "fire_rocket",
+            "siege",
+            "trample",
+            "command"
+          ]
+        },
+        "vision_range": {
+          "type": "number",
+          "minimum": 2
+        },
+        "squad_logical_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 24
+        },
+        "splash_radius": {
+          "type": "number",
+          "minimum": 0
+        },
+        "aura_radius": {
+          "type": "number",
+          "minimum": 0
+        },
+        "aura_damage_mult": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 1.5
+        },
+        "gather_rate_mult": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "squad_visual_density": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "phone_low",
+        "phone_mid",
+        "phone_high",
+        "pc_low",
+        "pc_mid",
+        "pc_high"
+      ],
+      "properties": {
+        "phone_low": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "phone_mid": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "phone_high": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 32
+        },
+        "pc_low": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 48
+        },
+        "pc_mid": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 48
+        },
+        "pc_high": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        }
+      }
+    },
+    "godot_budgets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "lod0_tris",
+        "lod1_tris",
+        "lod2_tris",
+        "max_bones",
+        "texture_size_max",
+        "draw_calls_per_squad"
+      ],
+      "properties": {
+        "lod0_tris": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 8000
+        },
+        "lod1_tris": {
+          "type": "integer",
+          "minimum": 50,
+          "maximum": 4000
+        },
+        "lod2_tris": {
+          "type": "integer",
+          "minimum": 20,
+          "maximum": 2000
+        },
+        "max_bones": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "texture_size_max": {
+          "type": "integer",
+          "enum": [
+            256,
+            512,
+            1024,
+            2048
+          ]
+        },
+        "draw_calls_per_squad": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        }
+      }
+    },
+    "monsoon_affinities": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mud_sensitivity": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 2.0
+        },
+        "fire_weapon": {
+          "type": "boolean"
+        },
+        "jala_upkeep_per_min": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "abilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9_]+$"
+      }
+    }
+  }
+}

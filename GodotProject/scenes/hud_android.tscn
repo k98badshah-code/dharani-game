@@ -1,0 +1,288 @@
+[gd_scene load_steps=6 format=3 uid="uid://dharani_hud_android"]
+
+[ext_resource type="Theme" path="res://resources/dharani_theme.tres" id="1_theme"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_joystick_ring"]
+bg_color = Color(0.18, 0.14, 0.11, 0.42)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.84, 0.62, 0.2, 0.78)
+corner_radius_top_left = 96
+corner_radius_top_right = 96
+corner_radius_bottom_right = 96
+corner_radius_bottom_left = 96
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_joystick_knob"]
+bg_color = Color(0.86, 0.62, 0.18, 0.78)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.88, 0.62, 0.95)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_round_action"]
+bg_color = Color(0.32, 0.21, 0.13, 0.88)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.86, 0.62, 0.2, 0.95)
+corner_radius_top_left = 48
+corner_radius_top_right = 48
+corner_radius_bottom_right = 48
+corner_radius_bottom_left = 48
+shadow_color = Color(0.05, 0.03, 0.02, 0.48)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_round_accent"]
+bg_color = Color(0.62, 0.36, 0.08, 0.92)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.98, 0.82, 0.38, 1)
+corner_radius_top_left = 56
+corner_radius_top_right = 56
+corner_radius_bottom_right = 56
+corner_radius_bottom_left = 56
+shadow_color = Color(0.05, 0.03, 0.02, 0.55)
+shadow_size = 5
+
+[node name="HudAndroid" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_theme")
+
+[node name="SafeAreaMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 28
+
+[node name="SafeAreaRoot" type="Control" parent="SafeAreaMargin"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="TopResourceStrip" type="PanelContainer" parent="SafeAreaMargin/SafeAreaRoot"]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 680.0
+offset_bottom = 52.0
+
+[node name="StripRow" type="HBoxContainer" parent="SafeAreaMargin/SafeAreaRoot/TopResourceStrip"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="AnnaChip" type="Label" parent="SafeAreaMargin/SafeAreaRoot/TopResourceStrip/StripRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.78, 0.36, 1)
+theme_override_font_sizes/font_size = 17
+text = "Anna 450"
+
+[node name="KashtaChip" type="Label" parent="SafeAreaMargin/SafeAreaRoot/TopResourceStrip/StripRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.84, 0.64, 0.42, 1)
+theme_override_font_sizes/font_size = 17
+text = "Kashta 320"
+
+[node name="LohaChip" type="Label" parent="SafeAreaMargin/SafeAreaRoot/TopResourceStrip/StripRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.82, 0.88, 1)
+theme_override_font_sizes/font_size = 17
+text = "Loha 180"
+
+[node name="MudraChip" type="Label" parent="SafeAreaMargin/SafeAreaRoot/TopResourceStrip/StripRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.72, 0.14, 1)
+theme_override_font_sizes/font_size = 17
+text = "Mudra 240"
+
+[node name="JalaChip" type="Label" parent="SafeAreaMargin/SafeAreaRoot/TopResourceStrip/StripRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.42, 0.78, 0.96, 1)
+theme_override_font_sizes/font_size = 17
+text = "Jala 75%"
+
+[node name="DharmaChip" type="Label" parent="SafeAreaMargin/SafeAreaRoot/TopResourceStrip/StripRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.88, 0.62, 1)
+theme_override_font_sizes/font_size = 17
+text = "Dharma 60"
+
+[node name="SwitchModeBtn" type="Button" parent="SafeAreaMargin/SafeAreaRoot"]
+custom_minimum_size = Vector2(156, 68)
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -156.0
+offset_bottom = 68.0
+grow_horizontal = 0
+tooltip_text = "Toggle Drishti (Eye) / Danda (Sword) mode"
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_round_accent")
+text = "HUD_SWITCH_MODE"
+
+[node name="VirtualJoystick" type="Control" parent="SafeAreaMargin/SafeAreaRoot"]
+custom_minimum_size = Vector2(192, 192)
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -204.0
+offset_right = 204.0
+offset_bottom = -12.0
+grow_vertical = 0
+tooltip_text = "Godot 4.7+ VirtualJoystick thumb-zone placeholder"
+
+[node name="OuterRing" type="Panel" parent="SafeAreaMargin/SafeAreaRoot/VirtualJoystick"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_joystick_ring")
+
+[node name="ThumbKnob" type="Panel" parent="SafeAreaMargin/SafeAreaRoot/VirtualJoystick"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -36.0
+offset_top = -36.0
+offset_right = 36.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_joystick_knob")
+
+[node name="ActionArc" type="Control" parent="SafeAreaMargin/SafeAreaRoot"]
+custom_minimum_size = Vector2(300, 260)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -308.0
+offset_top = -268.0
+offset_right = -8.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="AttackBtn" type="Button" parent="SafeAreaMargin/SafeAreaRoot/ActionArc"]
+custom_minimum_size = Vector2(104, 104)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -108.0
+offset_top = -108.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_round_accent")
+text = "HUD_ATTACK"
+
+[node name="BlockBtn" type="Button" parent="SafeAreaMargin/SafeAreaRoot/ActionArc"]
+custom_minimum_size = Vector2(82, 82)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -208.0
+offset_top = -86.0
+offset_right = -126.0
+offset_bottom = -4.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_round_action")
+text = "HUD_BLOCK"
+
+[node name="BaanBtn" type="Button" parent="SafeAreaMargin/SafeAreaRoot/ActionArc"]
+custom_minimum_size = Vector2(82, 82)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -212.0
+offset_top = -182.0
+offset_right = -130.0
+offset_bottom = -100.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_round_action")
+text = "HUD_BAAN"
+
+[node name="RallyBtn" type="Button" parent="SafeAreaMargin/SafeAreaRoot/ActionArc"]
+custom_minimum_size = Vector2(82, 82)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -108.0
+offset_top = -208.0
+offset_right = -26.0
+offset_bottom = -126.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_round_action")
+text = "HUD_RALLY"
+
+[node name="SlowMoBtn" type="Button" parent="SafeAreaMargin/SafeAreaRoot/ActionArc"]
+custom_minimum_size = Vector2(76, 76)
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -296.0
+offset_top = -112.0
+offset_right = -220.0
+offset_bottom = -36.0
+grow_horizontal = 0
+grow_vertical = 0
+tooltip_text = "0.25x tactical slow-motion"
+theme_override_font_sizes/font_size = 13
+theme_override_styles/normal = SubResource("StyleBoxFlat_round_action")
+text = "0.25x"

@@ -1,0 +1,64 @@
+{
+  "id": "vijayanagara_guild",
+  "display_name": "Vijayanagara Guilds",
+  "subtitle": "Mudra Bazaars & Composite Artillery Crews",
+  "region": "Tungabhadra Boulder Plateau",
+  "doctrines": [
+    "Fortified market-districts generate steady Mudra trade surpluses in every season.",
+    "Composite artillery crews coordinate Baan rocket volleys with heavy Yantra siege.",
+    "Stepped boulder citadels turn dry ridges into interlocking defensive kill-zones."
+  ],
+  "starting_resources": {
+    "anna": 285,
+    "kashta": 240,
+    "loha": 135,
+    "mudra": 210,
+    "jala": 205
+  },
+  "epoch_progression": {
+    "vasti": "River-bend trade post anchored by spice stalls and masonry wells.",
+    "shreni": "Walled bazaar quarter scaling Mudra caravans and guild workshops.",
+    "durga": "Granite boulder citadel fielding composite artillery and heavy elephants.",
+    "digvijaya": "Imperial guild network underwriting massed mercenary and rocket armies."
+  },
+  "economy_modifiers": {
+    "anna_gather_mult": 0.98,
+    "kashta_gather_mult": 0.98,
+    "loha_gather_mult": 1.04,
+    "mudra_gather_mult": 1.16,
+    "jala_capture_mult": 0.98,
+    "build_speed_mult": 1.08
+  },
+  "military_modifiers": {
+    "infantry_hp_mult": 0.98,
+    "cavalry_speed_mult": 1.0,
+    "elephant_armor_mult": 1.04,
+    "ranged_range_mult": 1.05,
+    "siege_damage_mult": 1.1,
+    "rocket_splash_mult": 1.1,
+    "hero_aura_radius_mult": 1.02
+  },
+  "monsoon_traits": {
+    "varsha_mud_penalty_mult": 0.98,
+    "grishma_jala_drain_mult": 0.96,
+    "baan_damp_resistance": 1.06,
+    "stepwell_jala_refill_bonus": 1.02
+  },
+  "unique_mechanics": [
+    {
+      "id": "mudra_bazaar_economy",
+      "name": "Fortified Bazaar Districts",
+      "description": "Protected market quarters generate passive Mudra income and accelerate nearby siege construction."
+    },
+    {
+      "id": "composite_artillery_crews",
+      "name": "Composite Artillery Crews",
+      "description": "Mixed Baan and Yantra batteries share targeting spots for increased range and splash efficiency."
+    }
+  ],
+  "palette": {
+    "primary_hex": "#9E472A",
+    "secondary_hex": "#E3B23C",
+    "accent_hex": "#4A3F55"
+  }
+}

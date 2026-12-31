@@ -1,0 +1,38 @@
+keys,en,hi,ta,mr
+GAME_TITLE,DHARANI: Monsoon & Steel,धरणी: मानसून और इस्पात,தரணி: பருவமழை மற்றும் எஃகு,धरणी: मान्सून आणि पोलाद
+MODE_DRISHTI,Drishti (RTS),दृष्टि (रणनीति),திருஷ்டி (உத்தி),दृष्टी (रणनीती)
+MODE_DANDA,Danda (TPP),दण्ड (युद्ध),தண்டம் (போர்),दंड (युद्ध)
+RES_ANNA,Anna,अन्न,அன்னம்,अन्न
+RES_KASHTA,Kashta,काष्ठ,காஷ்டம்,काष्ठ
+RES_LOHA,Loha,लोहा,லோகம்,लोखंड
+RES_MUDRA,Mudra,मुद्रा,முத்திரை,मुद्रा
+RES_JALA,Jala,जल,ஜலம்,जल
+RES_DHARMA,Dharma,धर्म,தர்மம்,धर्म
+EPOCH_VASTI,Vasti,बस्ती,வஸ்தி,वस्ती
+EPOCH_SHRENI,Shreni,श्रेणी,ஸ்ரேணி,श्रेणी
+EPOCH_DURGA,Durga,दुर्ग,துர்கா,दुर्ग
+EPOCH_DIGVIJAYA,Digvijaya,दिग्विजय,திக்வீஜயம்,दिग्विजय
+SEASON_GRISHMA,Grishma (Dry Heat),ग्रीष्म,கிரீஷ்மம்,ग्रीष्म
+SEASON_VARSHA,Varsha (Monsoon),वर्षा,வர்ஷா,वर्षा
+SEASON_SHARAD,Sharad (Harvest),शरद,சரத்,शरद
+SEASON_HEMANTA,Hemanta (Winter),हेमन्त,ஹேமந்தம்,हेमंत
+KALINGA_PIVOT_TITLE,The Kalinga Pivot,कलिंग मोड़,கலிங்கத் திருப்பம்,कलिंग वळण
+KALINGA_PIVOT_CONQUER,Seize by Steel,इस्पात से विजय,எஃகால் வெல்லுங்கள்,पोलादाने विजय
+KALINGA_PIVOT_DHARMA,Walk the Dharma Path,धर्म का मार्ग चुनें,தர்ம வழியைத் தேர்ந்தெடுக்கவும்,धर्माचा मार्ग निवडा
+OUTCOME_VICTORY,Victory,विजय,வெற்றி,विजय
+OUTCOME_DEFEAT,Defeat,पराजय,தோல்வி,पराजय
+HUD_MINIMAP,Battlefield Map,रणक्षेत्र मानचित्र,போர்க்கள வரைபடம்,रणक्षेत्र नकाशा
+HUD_SWITCH_MODE,Eye / Sword,दृष्टि / दण्ड,கண் / வாள்,दृष्टी / दंड
+HUD_ATTACK,Attack,प्रहार,தாக்கு,हल्ला
+HUD_BLOCK,Block,रोक,தடு,अडवा
+HUD_BAAN,Baan,बाण,பாணம்,बाण
+HUD_RALLY,Rally,ललकार,திரட்டு,आवाहन
+HUD_SLOWMO,Slow-Mo 0.25x,धीमी गति 0.25x,மெதுவான இயக்கம் 0.25x,धीमी गती 0.25x
+HUD_BUILD,Build,निर्माण,கட்டு,बांधकाम
+HUD_GARRISON,Garrison,सेना रखना,பாதுகாப்புப் படை,तैनाती
+REALM_MAGADHA,Magadha League,मगध संघ,மகதக் கூட்டமைப்பு,मगध संघ
+REALM_SAHYADRI,Sahyadri Hill Confederacy,सह्याद्रि पर्वत संघ,சஹ்யாத்ரி மலைக் கூட்டமைப்பு,सह्याद्री पर्वत संघ
+REALM_KAVERI,Kaveri Maritime Union,कावेरी समुद्री संघ,காவிரி கடல்சார் ஒன்றியம்,कावेरी सागरी संघ
+REALM_MEWAR,Mewar Sun Clans,मेवाड़ सूर्य कुल,மேவார் சூரியக் குலங்கள்,मेवाड सूर्य कुळे
+REALM_VIJAYANAGARA,Vijayanagara Guilds,विजयनगर श्रेणी संघ,விஜயநகர வணிகக் குழுக்கள்,विजयनगर श्रेणी संघ
+REALM_KAMARUPA,Kamarupa River Wardens,कामरूप नदी रक्षक,காமரூப ஆற்றுக் காவலர்கள்,कामरूप नदी रक्षक

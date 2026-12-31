@@ -1,0 +1,64 @@
+{
+  "id": "kamarupa_wardens",
+  "display_name": "Kamarupa River Wardens",
+  "subtitle": "Flood-Plain Traps & Fast Nauka War-Canoes",
+  "region": "Brahmaputra Valley & Monsoon Wetlands",
+  "doctrines": [
+    "Submerged flood-plain traps bog down heavy cavalry and armored Gaja elephants.",
+    "Fast Nauka war-canoes patrol swollen rivers and strike exposed supply carts.",
+    "Bamboo fort spikes and elevated timber palisades shrug off seasonal flooding."
+  ],
+  "starting_resources": {
+    "anna": 305,
+    "kashta": 285,
+    "loha": 100,
+    "mudra": 135,
+    "jala": 245
+  },
+  "epoch_progression": {
+    "vasti": "Stilt-house river village surrounded by Kashta bamboo groves and reed beds.",
+    "shreni": "Flood-dike trading settlement launching Nauka patrol flotillas.",
+    "durga": "Bamboo-spiked moat fort controlling river bends and marshland ambushes.",
+    "digvijaya": "Valley warden league mastering seasonal inundation warfare."
+  },
+  "economy_modifiers": {
+    "anna_gather_mult": 1.04,
+    "kashta_gather_mult": 1.14,
+    "loha_gather_mult": 0.92,
+    "mudra_gather_mult": 0.96,
+    "jala_capture_mult": 1.12,
+    "build_speed_mult": 1.06
+  },
+  "military_modifiers": {
+    "infantry_hp_mult": 1.01,
+    "cavalry_speed_mult": 0.94,
+    "elephant_armor_mult": 0.98,
+    "ranged_range_mult": 1.06,
+    "siege_damage_mult": 0.95,
+    "rocket_splash_mult": 1.02,
+    "hero_aura_radius_mult": 1.04
+  },
+  "monsoon_traits": {
+    "varsha_mud_penalty_mult": 0.72,
+    "grishma_jala_drain_mult": 0.94,
+    "baan_damp_resistance": 1.02,
+    "stepwell_jala_refill_bonus": 1.14
+  },
+  "unique_mechanics": [
+    {
+      "id": "flood_plain_traps",
+      "name": "Flood-Plain Stakes & Traps",
+      "description": "Lowland approaches lined with bamboo spikes slow heavy enemies and punish Varsha river crossings."
+    },
+    {
+      "id": "nauka_war_canoes",
+      "name": "Nauka War-Canoes",
+      "description": "Shallow-draft timber boats traverse flooded channels rapidly for hit-and-run archer raids."
+    }
+  ],
+  "palette": {
+    "primary_hex": "#2F6644",
+    "secondary_hex": "#A9C25D",
+    "accent_hex": "#7D4E38"
+  }
+}
