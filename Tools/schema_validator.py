@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-DATA_ROOT = Path("/home/antigravity/dharani-game/Data")
+DATA_ROOT = Path(__file__).resolve().parent.parent / "Data"
 SCHEMAS_DIR = DATA_ROOT / "schemas"
 FACTIONS_DIR = DATA_ROOT / "factions"
 UNITS_DIR = DATA_ROOT / "units"
