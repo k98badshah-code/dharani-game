@@ -43,6 +43,10 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
+      - name: Configure Android SDK (for APK/AAB)
+        uses: android-actions/setup-android@v3
+        with:
+          packages: "platform-tools platforms;android-35 build-tools;35.0.0"
       - name: Install Godot 4.8-stable & Export Templates
         run: |
           wget -q "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip" -O godot.zip
@@ -51,30 +55,84 @@ jobs:
           wget -q "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz" -O templates.tpz
           unzip -q templates.tpz -d /tmp/templates
           mv /tmp/templates/templates/* "$HOME/.local/share/godot/export_templates/${GODOT_VERSION/-/.}/"
-      - name: Export Windows (.exe), Linux (.x86_64), Android (.apk & .aab)
+          rm -rf godot.zip templates.tpz /tmp/templates
+      - name: Install Android Build Template (Gradle) & Import Project
+        run: |
+          TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/${GODOT_VERSION/-/.}"
+          if [ -f "${TEMPLATE_DIR}/android_source.zip" ] && [ ! -d "GodotProject/android/build" ]; then
+            mkdir -p GodotProject/android/build
+            unzip -q "${TEMPLATE_DIR}/android_source.zip" -d GodotProject/android/build
+            echo "${GODOT_VERSION/-/.}" > GodotProject/android/.build_version
+          fi
+          # If native godot-cpp libraries are not yet built, temporarily move .gdextension
+          # aside so Godot does not abort exporting greybox/GDScript builds.
+          if [ ! -d "GodotProject/gdext/bin" ]; then
+            echo "::warning::GodotProject/gdext/bin not found; exporting without native GDExtension binaries (GDScript greybox build)."
+            mv GodotProject/gdext/dharani.gdextension /tmp/dharani.gdextension.bak
+          fi
+          godot4 --headless --path GodotProject --import
+      - name: Prepare Optional Release Keystore
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "${ANDROID_KEYSTORE_BASE64}" ]; then
+            echo "${ANDROID_KEYSTORE_BASE64}" | base64 -d > /tmp/dharani-release.jks
+            echo "HAS_RELEASE_KEYSTORE=true" >> "$GITHUB_ENV"
+          else
+            echo "::warning::ANDROID_KEYSTORE_BASE64 secret not set; Android exports will use --export-debug."
+            echo "HAS_RELEASE_KEYSTORE=false" >> "$GITHUB_ENV"
+          fi
+      - name: Export Windows (.exe) and Linux (.x86_64)
         run: |
           mkdir -p "${EXPORT_DIR}"
           godot4 --headless --path GodotProject --export-release "Windows Desktop" "../${EXPORT_DIR}/dharani.exe"
           godot4 --headless --path GodotProject --export-release "Linux Desktop" "../${EXPORT_DIR}/dharani.x86_64"
-          godot4 --headless --path GodotProject --export-release "Android APK" "../${EXPORT_DIR}/dharani.apk"
-          godot4 --headless --path GodotProject --export-release "Android AAB" "../${EXPORT_DIR}/dharani.aab"
+      - name: Export Android (.apk & .aab)
+        env:
+          GODOT_ANDROID_KEYSTORE_RELEASE_PATH: /tmp/dharani-release.jks
+          GODOT_ANDROID_KEYSTORE_RELEASE_USER: ${{ secrets.ANDROID_KEYSTORE_ALIAS }}
+          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          mkdir -p "${EXPORT_DIR}"
+          if [ "${HAS_RELEASE_KEYSTORE}" = "true" ]; then
+            godot4 --headless --path GodotProject --export-release "Android APK" "../${EXPORT_DIR}/dharani.apk"
+            godot4 --headless --path GodotProject --export-release "Android AAB" "../${EXPORT_DIR}/dharani.aab"
+          else
+            godot4 --headless --path GodotProject --export-debug "Android APK" "../${EXPORT_DIR}/dharani.apk"
+            godot4 --headless --path GodotProject --export-debug "Android AAB" "../${EXPORT_DIR}/dharani.aab"
+          fi
+      - name: Cleanup Temporary Files
+        if: always()
+        run: |
+          rm -f /tmp/dharani-release.jks
+          if [ -f /tmp/dharani.gdextension.bak ]; then
+            mv /tmp/dharani.gdextension.bak GodotProject/gdext/dharani.gdextension
+          fi
       - name: Upload Windows EXE Artifact
         uses: actions/upload-artifact@v4
         with:
           name: dharani-windows-exe
-          path: build_exports/dharani.exe
+          path: |
+            build_exports/dharani.exe
+            build_exports/dharani.pck
+          if-no-files-found: error
       - name: Upload Android APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: dharani-android-apk
           path: build_exports/dharani.apk
+          if-no-files-found: error
       - name: Upload Android AAB Artifact
         uses: actions/upload-artifact@v4
         with:
           name: dharani-android-aab
           path: build_exports/dharani.aab
+          if-no-files-found: error
       - name: Upload Linux Build Artifact
         uses: actions/upload-artifact@v4
         with:
           name: dharani-linux-x86_64
-          path: build_exports/dharani.x86_64
+          path: |
+            build_exports/dharani.x86_64
+            build_exports/dharani.pck
+          if-no-files-found: error
