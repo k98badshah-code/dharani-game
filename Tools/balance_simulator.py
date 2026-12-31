@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-DATA_ROOT = Path("/home/antigravity/dharani-game/Data")
+DATA_ROOT = Path(__file__).resolve().parent.parent / "Data"
 
 RESOURCE_WEIGHTS = {
     "anna": 1.0,

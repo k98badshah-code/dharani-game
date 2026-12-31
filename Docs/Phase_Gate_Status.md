@@ -57,3 +57,27 @@
 
 - **`CLOSED` (9):** `DEF-001`, `DEF-002`, `DEF-003`, `DEF-004`, `DEF-005`, `DEF-006` *(manifest/bridge done; PC link in `PENDING_EXTERNAL`)*, `DEF-007`, `DEF-008`, `DEF-010`.
 - **`OPEN — PENDING_EXTERNAL` (1):** `DEF-009` (Human Lead Phase 0 sign-off).
+
+---
+
+## 5. GitHub CI/CD Verification Update (2026-12-31, PR #1)
+
+- **Repository:** `https://github.com/k98badshah-code/dharani-game` (Git LFS enabled for `*.blend`, `*.glb`, `*.exr`, `*.wav`, `*.ogg`, `*.png`).
+- **Branch / PR:** `fix/cross-platform-validators-and-ci` → **[PR #1](https://github.com/k98badshah-code/dharani-game/pull/1)** (awaiting Human Lead approval before merge to `main`).
+- **Fixes Applied:**
+  1. `Tools/schema_validator.py` & `Tools/balance_simulator.py`: replaced hardcoded `/home/antigravity/dharani-game/Data` with `Path(__file__).resolve().parent.parent / "Data"`.
+  2. `GodotProject/project.godot`: set `run/main_scene="res://scenes/main_greybox.tscn"` under `[application]`.
+  3. `GodotProject/shaders/baoli_water.gdshader`: fixed invalid Godot 4.8 render mode `depth_draw_alpha_prepass` → `depth_prepass_alpha`.
+  4. `.github/workflows/build_release.yml`: added Android SDK (`platform-tools`, `platforms;android-35`, `build-tools;35.0.0`), Gradle template extraction from `android_source.zip`, optional `ANDROID_KEYSTORE_BASE64` release signing with `--export-debug` fallback, temporary `dharani.gdextension` guard until `gdext/bin/` is compiled, and `dharani.pck` uploads for Windows/Linux.
+- **Verified CI Run ([52921998291](https://github.com/k98badshah-code/dharani-game/actions/runs/52921998291)):**
+  - `Validators & C++20 Sim Core`: **`PASS`** (10 s) — all 3 Python validators + C++20 `ctest` green on `ubuntu-24.04`.
+  - `Export APK, AAB, EXE & Linux`: **`PASS`** (2 m 47 s) — all 4 artifacts uploaded:
+    - `dharani-windows-exe` (`38,460,444` bytes; `dharani.exe` + `dharani.pck`)
+    - `dharani-linux-x86_64` (`31,178,183` bytes; `dharani.x86_64` + `dharani.pck`)
+    - `dharani-android-apk` (`28,799,631` bytes; debug-signed test APK)
+    - `dharani-android-aab` (`27,401,552` bytes; debug-signed test AAB)
+- **Remaining External Gates:**
+  - Human Lead approval to merge PR #1 into `main`.
+  - Configure `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_ALIAS`, and `ANDROID_KEYSTORE_PASSWORD` in GitHub Secrets for signed release APK/AAB exports.
+  - Build native `godot-cpp` GDExtension binaries (`GodotProject/gdext/bin/`) for Windows/Linux/Android.
+  - Local Windows PC `cmake`/`ctest` not yet installed (CI runs C++20 tests cleanly).

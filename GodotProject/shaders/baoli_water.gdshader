@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode cull_back, blend_mix, depth_draw_alpha_prepass, diffuse_burley, specular_schlick_ggx;
+render_mode cull_back, blend_mix, depth_prepass_alpha, diffuse_burley, specular_schlick_ggx;
 
 // DHARANI: Monsoon & Steel — Baoli Stepwell & Eri Tank Water Shader
 // Renderer compatibility: Compatibility (GLES3), Mobile (Vulkan), Forward+ (Vulkan/D3D12).

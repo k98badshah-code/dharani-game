@@ -9,6 +9,7 @@ config_version=5
 config/name="DHARANI: Monsoon & Steel"
 config/description="Hybrid RTS/TPP historical strategy game set in monsoon-swept South Asia."
 config/version="0.1.0"
+run/main_scene="res://scenes/main_greybox.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/quit_on_go_back=false
 run/max_fps=60
