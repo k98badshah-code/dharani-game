@@ -89,12 +89,14 @@ jobs:
           godot4 --headless --path GodotProject --export-release "Linux Desktop" "../${EXPORT_DIR}/dharani.x86_64"
       - name: Export Android (.apk & .aab)
         env:
-          GODOT_ANDROID_KEYSTORE_RELEASE_PATH: /tmp/dharani-release.jks
-          GODOT_ANDROID_KEYSTORE_RELEASE_USER: ${{ secrets.ANDROID_KEYSTORE_ALIAS }}
-          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEYSTORE_ALIAS: ${{ secrets.ANDROID_KEYSTORE_ALIAS }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
         run: |
           mkdir -p "${EXPORT_DIR}"
           if [ "${HAS_RELEASE_KEYSTORE}" = "true" ]; then
+            export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="/tmp/dharani-release.jks"
+            export GODOT_ANDROID_KEYSTORE_RELEASE_USER="${KEYSTORE_ALIAS}"
+            export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="${KEYSTORE_PASSWORD}"
             godot4 --headless --path GodotProject --export-release "Android APK" "../${EXPORT_DIR}/dharani.apk"
             godot4 --headless --path GodotProject --export-release "Android AAB" "../${EXPORT_DIR}/dharani.aab"
           else
